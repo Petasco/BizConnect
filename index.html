@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizCon Pro | Connect Startups with Business Experts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="loadPage('home')">
+                    <i class="fas fa-handshake"></i> BizCon Pro
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active" onclick="loadPage('home')">Home</a></li>
+                    <li><a href="services.html" onclick="loadPage('services')">Services</a></li>
+                    <li><a href="#" onclick="loadPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="loadPage('contact')">Contact</a></li>
+                    <li><a href="authentication.html">Login</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    
+                </ul>
+                
+            
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Content Container -->
+    <main id="pageContent">
+        <!-- Home Page (Default) -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Connect Your Startup with Experienced Business Professionals</h1>
+                        <p>BizConnect Pro is the premier marketplace where startups find the expert guidance they need. From consultation to full startup guides, connect with proven business professionals who have been there before.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn-primary btn" onclick="loadPage('services')">Find Services</a>
+                            <a href="become-a-pro.html" class="btn-outline btn" onclick="loadPage('signup')">Become a Pro</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-chart-line" style="font-size: 300px; color: #2563eb;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How BizCon Pro Works</h2>
+                    <p>Get connected with business professionals in just a few simple steps</p>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Create Your Profile</h3>
+                        <p>Sign up as a startup seeking guidance or as a business professional offering services.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Find & Connect</h3>
+                        <p>Browse services by category, read reviews, and connect with the right professional for your needs.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Secure Transaction</h3>
+                        <p>Use our secure payment system with escrow protection to ensure a safe transaction for both parties.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-preview">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Popular Business Services</h2>
+                    <p>Explore our most in-demand services from verified business professionals</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service cards will be populated by JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="services.html" class="btn-primary btn" onclick="loadPage('services')">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Success Stories</h2>
+                    <p>Hear from startups and professionals who found success through BizConnect Pro</p>
+                </div>
+                
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "Using BizConnect Pro, I found an experienced mentor who guided me through the process of launching my SaaS product. Without their expertise, I would have made costly mistakes in my go-to-market strategy."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Founder, TechFlow Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "Using BizConnect Pro, I found an experienced mentor who guided me through the process of launching my SaaS product. Without their expertise, I would have made costly mistakes in my go-to-market strategy."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>John Snow</h4>
+                                <p>Founder, TechFlow Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "Using BizConnect Pro, I found an experienced mentor who guided me through the process of launching my SaaS product. Without their expertise, I would have made costly mistakes in my go-to-market strategy."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Bjorn Ironside</h4>
+                                <p>Founder, TechFlow Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           
+           
+            </div>
+            
+        </section>
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BizConnect Pro</h3>
+                    <p>Connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    <div class="social-links">
+                        <a href="dashboard.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="loadPage('home')">Home</a></li>
+                        <li><a href="#" onclick="loadPage('services')">Services</a></li>
+                        <li><a href="#" onclick="loadPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="loadPage('contact')">Contact</a></li>
+                        <li><a href="#" onclick="loadPage('profile')">My Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Business Consultation</a></li>
+                        <li><a href="#">Startup Guides</a></li>
+                        <li><a href="#">Market Research</a></li>
+                        <li><a href="#">Financial Planning</a></li>
+                        <li><a href="#">Marketing Strategy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Kumasi, Ghana</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@bizconnectpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 BizConnect Pro. All rights reserved. | <a href="privacy-policy.html" style="color: #94a3b8;">Privacy Policy</a> | <a href="terms-conditions.html" style="color: #94a3b8;">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+
+</body>
+</html>
+ 

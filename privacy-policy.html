@@ -1,0 +1,2006 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | BizConnect Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, var(--primary) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Privacy Content */
+        .privacy-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            margin: 60px 0 80px;
+        }
+
+        @media (max-width: 992px) {
+            .privacy-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Privacy Navigation */
+        .privacy-nav {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .privacy-nav h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .privacy-nav ul {
+            list-style: none;
+        }
+
+        .privacy-nav li {
+            margin-bottom: 15px;
+        }
+
+        .privacy-nav a {
+            display: block;
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            color: var(--gray);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .privacy-nav a:hover {
+            color: var(--primary);
+            background-color: #f0f9ff;
+        }
+
+        .privacy-nav a.active {
+            color: var(--primary);
+            background-color: #f0f9ff;
+            font-weight: 600;
+        }
+
+        .nav-section {
+            margin-bottom: 30px;
+        }
+
+        .nav-section h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Privacy Content */
+        .privacy-content {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 50px;
+        }
+
+        .privacy-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .privacy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .privacy-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+
+        .privacy-section h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: var(--dark);
+        }
+
+        .privacy-section h4 {
+            font-size: 1.2rem;
+            margin: 25px 0 10px;
+            color: var(--dark);
+        }
+
+        .privacy-section p {
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        .privacy-section ul, .privacy-section ol {
+            margin: 20px 0 20px 30px;
+        }
+
+        .privacy-section li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        .highlight-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .warning-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .danger-box {
+            background-color: #fee2e2;
+            border-left: 4px solid var(--danger);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .success-box {
+            background-color: #dcfce7;
+            border-left: 4px solid var(--success);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .definitions-list {
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .definition-item {
+            margin-bottom: 20px;
+        }
+
+        .definition-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .definition-term {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        table th {
+            background-color: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .last-updated {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* Data Collection Summary */
+        .data-summary {
+            background-color: #f0f9ff;
+            border-radius: var(--radius);
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .data-summary h3 {
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .data-category {
+            margin-bottom: 25px;
+        }
+
+        .data-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-category h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .data-category h4 i {
+            color: var(--primary);
+        }
+
+        /* Cookie Preferences */
+        .cookie-preferences {
+            background-color: #f8fafc;
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-top: 40px;
+        }
+
+        .cookie-preferences h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .cookie-type {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cookie-type:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cookie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cookie-toggle {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Contact DPO */
+        .contact-dpo {
+            background-color: #f8fafc;
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-top: 50px;
+        }
+
+        .contact-dpo h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-details {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .privacy-nav, footer, .cookie-preferences {
+                display: none;
+            }
+            
+            .privacy-container {
+                grid-template-columns: 1fr;
+                margin: 0;
+            }
+            
+            .page-header {
+                padding: 30px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .privacy-content {
+                box-shadow: none;
+                padding: 20px 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transition: left 0.3s ease;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .page-header {
+                padding: 60px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .privacy-content {
+                padding: 30px;
+            }
+            
+            .privacy-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .privacy-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-handshake"></i> BizConnect Pro
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html" class="active">Privacy Policy</a></li>
+                </ul>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p>How we collect, use, and protect your personal information</p>
+            <p style="font-size: 1rem; margin-top: 15px; opacity: 0.8;">Last Updated: November 1, 2023 | Effective Date: November 1, 2023</p>
+        </div>
+    </section>
+
+    <!-- Privacy Content -->
+    <div class="container">
+        <div class="privacy-container">
+            <!-- Privacy Navigation -->
+            <nav class="privacy-nav" id="privacyNav">
+                <h3>Table of Contents</h3>
+                
+                <div class="nav-section">
+                    <h4>Introduction</h4>
+                    <ul>
+                        <li><a href="#section1" class="active">1. Introduction & Scope</a></li>
+                        <li><a href="#section2">2. Key Definitions</a></li>
+                        <li><a href="#section3">3. Data Controller</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Data Collection</h4>
+                    <ul>
+                        <li><a href="#section4">4. Information We Collect</a></li>
+                        <li><a href="#section5">5. How We Collect Data</a></li>
+                        <li><a href="#section6">6. Sensitive Data</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Data Usage</h4>
+                    <ul>
+                        <li><a href="#section7">7. How We Use Your Data</a></li>
+                        <li><a href="#section8">8. Legal Basis for Processing</a></li>
+                        <li><a href="#section9">9. Data Sharing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Data Protection</h4>
+                    <ul>
+                        <li><a href="#section10">10. Data Security</a></li>
+                        <li><a href="#section11">11. Data Retention</a></li>
+                        <li><a href="#section12">12. International Transfers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Your Rights</h4>
+                    <ul>
+                        <li><a href="#section13">13. Your Privacy Rights</a></li>
+                        <li><a href="#section14">14. Cookies & Tracking</a></li>
+                        <li><a href="#section15">15. Children's Privacy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Legal & Contact</h4>
+                    <ul>
+                        <li><a href="#section16">16. Changes to Policy</a></li>
+                        <li><a href="#section17">17. Contact Information</a></li>
+                        <li><a href="#section18">18. Compliance Frameworks</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Privacy Content -->
+            <div class="privacy-content" id="privacyContent">
+                <!-- Section 1: Introduction -->
+                <section class="privacy-section" id="section1">
+                    <h2>1. Introduction & Scope</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>OUR COMMITMENT:</strong> At BizConnect Pro, we are committed to protecting your privacy and handling your personal information with transparency and care. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.</p>
+                    </div>
+                    
+                    <p>This Privacy Policy applies to all users of the BizConnect Pro platform, including:</p>
+                    <ul>
+                        <li><strong>Startups:</strong> Individuals or businesses seeking business guidance</li>
+                        <li><strong>Professionals (Pros):</strong> Verified business experts offering consulting services</li>
+                        <li><strong>Visitors:</strong> Individuals browsing our platform without an account</li>
+                        <li><strong>Subscribers:</strong> Users who subscribe to our newsletters or updates</li>
+                    </ul>
+                    
+                    <h3>1.1 Platform Description</h3>
+                    <p>BizConnect Pro is an online marketplace connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    
+                    <h3>1.2 Policy Updates</h3>
+                    <p>We may update this Privacy Policy periodically to reflect changes in our practices, services, or legal requirements. We will notify you of any material changes by posting the updated policy on our platform and updating the "Last Updated" date.</p>
+                    
+                    <div class="warning-box">
+                        <p><strong>CONTINUED USE:</strong> Your continued use of the BizConnect Pro platform after any changes to this Privacy Policy constitutes your acceptance of those changes.</p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Key Definitions -->
+                <section class="privacy-section" id="section2">
+                    <h2>2. Key Definitions</h2>
+                    
+                    <p>For the purposes of this Privacy Policy:</p>
+                    
+                    <div class="definitions-list">
+                        <div class="definition-item">
+                            <div class="definition-term">Personal Data</div>
+                            <p>Any information relating to an identified or identifiable natural person.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Processing</div>
+                            <p>Any operation performed on personal data, including collection, storage, use, or disclosure.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Data Controller</div>
+                            <p>BizConnect Pro, which determines the purposes and means of processing personal data.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Data Processor</div>
+                            <p>Third-party service providers that process personal data on our behalf.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">GDPR</div>
+                            <p>General Data Protection Regulation (EU) 2016/679.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">CCPA</div>
+                            <p>California Consumer Privacy Act of 2018.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">User</div>
+                            <p>Any individual who accesses or uses the BizConnect Pro platform.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Platform</div>
+                            <p>The BizConnect Pro website, mobile applications, and related services.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Data Controller -->
+                <section class="privacy-section" id="section3">
+                    <h2>3. Data Controller</h2>
+                    
+                    <p>BizConnect Pro is the data controller for the personal data collected through our platform. This means we determine the purposes and means of processing your personal information.</p>
+                    
+                    <h3>3.1 Our Contact Information</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <strong>BizConnect Pro Inc.</strong><br>
+                                123 Business Ave, Suite 100<br>
+                                Wilmington, DE 19801<br>
+                                United States
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong>Data Protection Officer</strong><br>
+                                dpo@bizconnectpro.com
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>3.2 Data Protection Officer</h3>
+                    <p>We have appointed a Data Protection Officer (DPO) who is responsible for overseeing questions about this Privacy Policy. You can contact our DPO at:</p>
+                    <p><strong>Email:</strong> dpo@bizconnectpro.com<br>
+                    <strong>Phone:</strong> (555) 987-6543<br>
+                    <strong>Mail:</strong> Data Protection Officer, BizConnect Pro, 123 Business Ave, Suite 100, Wilmington, DE 19801</p>
+                </section>
+
+                <!-- Section 4: Information We Collect -->
+                <section class="privacy-section" id="section4">
+                    <h2>4. Information We Collect</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>TRANSPARENCY:</strong> We collect different types of information depending on how you use our platform and what services you engage with.</p>
+                    </div>
+                    
+                    <!-- Data Collection Summary -->
+                    <div class="data-summary">
+                        <h3>Data Collection Summary</h3>
+                        
+                        <div class="data-category">
+                            <h4><i class="fas fa-user-circle"></i> Account Information</h4>
+                            <ul>
+                                <li>Full name and contact details</li>
+                                <li>Email address and phone number</li>
+                                <li>Profile information and preferences</li>
+                                <li>Account credentials and security information</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="data-category">
+                            <h4><i class="fas fa-briefcase"></i> Professional Information (Pros)</h4>
+                            <ul>
+                                <li>Professional credentials and qualifications</li>
+                                <li>Work experience and expertise areas</li>
+                                <li>Verification documents (ID, certifications)</li>
+                                <li>Business registration information</li>
+                                <li>Tax identification numbers</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="data-category">
+                            <h4><i class="fas fa-rocket"></i> Business Information (Startups)</h4>
+                            <ul>
+                                <li>Company name and description</li>
+                                <li>Business stage and industry</li>
+                                <li>Funding status and requirements</li>
+                                <li>Business goals and challenges</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="data-category">
+                            <h4><i class="fas fa-credit-card"></i> Payment Information</h4>
+                            <ul>
+                                <li>Billing address and payment method details</li>
+                                <li>Transaction history and records</li>
+                                <li>Tax information for reporting purposes</li>
+                                <li>Bank account details for payouts (Pros)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3>4.1 Categories of Information Collected</h3>
+                    <table>
+                        <tr>
+                            <th>Category</th>
+                            <th>Examples</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td>Identification Data</td>
+                            <td>Name, email, phone, address</td>
+                            <td>Account creation, verification, communication</td>
+                        </tr>
+                        <tr>
+                            <td>Professional Data</td>
+                            <td>Credentials, experience, skills</td>
+                            <td>Service matching, verification, recommendations</td>
+                        </tr>
+                        <tr>
+                            <td>Financial Data</td>
+                            <td>Payment methods, transaction history</td>
+                            <td>Payment processing, fraud prevention</td>
+                        </tr>
+                        <tr>
+                            <td>Technical Data</td>
+                            <td>IP address, device information, cookies</td>
+                            <td>Platform security, analytics, improvement</td>
+                        </tr>
+                        <tr>
+                            <td>Usage Data</td>
+                            <td>Clickstream data, page views, session duration</td>
+                            <td>Platform optimization, user experience</td>
+                        </tr>
+                        <tr>
+                            <td>Communication Data</td>
+                            <td>Messages, feedback, reviews</td>
+                            <td>Service delivery, quality control</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>4.2 Information from Third Parties</h3>
+                    <p>We may receive information about you from third parties, including:</p>
+                    <ul>
+                        <li>Social media platforms when you connect your account</li>
+                        <li>Payment processors for transaction verification</li>
+                        <li>Background check providers for Pro verification</li>
+                        <li>Analytics providers for platform usage data</li>
+                        <li>Marketing partners for referral information</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5: How We Collect Data -->
+                <section class="privacy-section" id="section5">
+                    <h2>5. How We Collect Data</h2>
+                    
+                    <h3>5.1 Direct Collection</h3>
+                    <p>We collect information directly from you when you:</p>
+                    <ul>
+                        <li>Create an account or update your profile</li>
+                        <li>Complete Pro verification processes</li>
+                        <li>Book or offer services through the platform</li>
+                        <li>Communicate with other users through our Workroom</li>
+                        <li>Submit reviews, ratings, or feedback</li>
+                        <li>Contact our customer support team</li>
+                        <li>Subscribe to newsletters or marketing communications</li>
+                        <li>Participate in surveys, contests, or promotions</li>
+                    </ul>
+                    
+                    <h3>5.2 Automated Collection</h3>
+                    <p>We automatically collect certain information when you use our platform:</p>
+                    <ul>
+                        <li><strong>Log Data:</strong> IP address, browser type, access times</li>
+                        <li><strong>Device Information:</strong> Device type, operating system, unique device identifiers</li>
+                        <li><strong>Usage Information:</strong> Pages visited, features used, time spent</li>
+                        <li><strong>Location Data:</strong> Approximate location based on IP address (with consent)</li>
+                        <li><strong>Cookies and Similar Technologies:</strong> See Section 14 for details</li>
+                    </ul>
+                    
+                    <h3>5.3 Collection from Other Sources</h3>
+                    <p>We may collect information from:</p>
+                    <ul>
+                        <li><strong>Public Sources:</strong> Professional directories, business registries</li>
+                        <li><strong>Third-Party Services:</strong> LinkedIn verification, payment processors</li>
+                        <li><strong>Referral Programs:</strong> When other users refer you to our platform</li>
+                        <li><strong>Marketing Partners:</strong> Co-marketing campaigns and partnerships</li>
+                    </ul>
+                </section>
+
+                <!-- Section 6: Sensitive Data -->
+                <section class="privacy-section" id="section6">
+                    <h2>6. Sensitive Data</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>SENSITIVE INFORMATION:</strong> We do not intentionally collect sensitive personal information unless required for specific services and with your explicit consent.</p>
+                    </div>
+                    
+                    <h3>6.1 What Constitutes Sensitive Data</h3>
+                    <p>Sensitive data includes information about:</p>
+                    <ul>
+                        <li>Racial or ethnic origin</li>
+                        <li>Political opinions</li>
+                        <li>Religious or philosophical beliefs</li>
+                        <li>Trade union membership</li>
+                        <li>Genetic or biometric data</li>
+                        <li>Health information</li>
+                        <li>Sexual orientation</li>
+                    </ul>
+                    
+                    <h3>6.2 Limited Collection Circumstances</h3>
+                    <p>We may collect limited sensitive information only when:</p>
+                    <ul>
+                        <li>Required for Pro verification (with explicit consent)</li>
+                        <li>Necessary for providing specific professional services</li>
+                        <li>Required by law or regulatory requirements</li>
+                        <li>You voluntarily provide it for accessibility accommodations</li>
+                    </ul>
+                    
+                    <h3>6.3 Special Protection Measures</h3>
+                    <p>When we do process sensitive data, we implement additional protection measures:</p>
+                    <ul>
+                        <li>Explicit, informed consent obtained</li>
+                        <li>Enhanced security protocols</li>
+                        <li>Limited access controls</li>
+                        <li>Shorter retention periods</li>
+                        <li>Additional contractual safeguards with processors</li>
+                    </ul>
+                </section>
+
+                <!-- Section 7: How We Use Your Data -->
+                <section class="privacy-section" id="section7">
+                    <h2>7. How We Use Your Data</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>PURPOSE LIMITATION:</strong> We only use your personal data for the purposes for which it was collected, as described in this Privacy Policy.</p>
+                    </div>
+                    
+                    <h3>7.1 Primary Uses</h3>
+                    <p>We use your information to:</p>
+                    <table>
+                        <tr>
+                            <th>Purpose</th>
+                            <th>Description</th>
+                            <th>Legal Basis</th>
+                        </tr>
+                        <tr>
+                            <td>Platform Operation</td>
+                            <td>Provide, maintain, and improve our services</td>
+                            <td>Contractual necessity, Legitimate interest</td>
+                        </tr>
+                        <tr>
+                            <td>Account Management</td>
+                            <td>Create and manage user accounts</td>
+                            <td>Contractual necessity</td>
+                        </tr>
+                        <tr>
+                            <td>Service Delivery</td>
+                            <td>Facilitate connections between Startups and Pros</td>
+                            <td>Contractual necessity</td>
+                        </tr>
+                        <tr>
+                            <td>Payment Processing</td>
+                            <td>Process transactions and payouts</td>
+                            <td>Contractual necessity, Legal obligation</td>
+                        </tr>
+                        <tr>
+                            <td>Verification</td>
+                            <td>Verify Pro credentials and identities</td>
+                            <td>Legitimate interest, Consent</td>
+                        </tr>
+                        <tr>
+                            <td>Communication</td>
+                            <td>Send service-related notifications</td>
+                            <td>Contractual necessity, Legitimate interest</td>
+                        </tr>
+                        <tr>
+                            <td>Security</td>
+                            <td>Protect against fraud and abuse</td>
+                            <td>Legitimate interest, Legal obligation</td>
+                        </tr>
+                        <tr>
+                            <td>Compliance</td>
+                            <td>Meet legal and regulatory requirements</td>
+                            <td>Legal obligation</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>7.2 Marketing Uses</h3>
+                    <p>With your consent, we may use your information for:</p>
+                    <ul>
+                        <li>Sending promotional communications about new features</li>
+                        <li>Personalized service recommendations</li>
+                        <li>Market research and surveys</li>
+                        <li>Contests, promotions, or events</li>
+                    </ul>
+                    <p>You can opt-out of marketing communications at any time using the unsubscribe link in our emails or through your account settings.</p>
+                    
+                    <h3>7.3 Analytics and Improvement</h3>
+                    <p>We use data to:</p>
+                    <ul>
+                        <li>Analyze platform usage and trends</li>
+                        <li>Improve user experience and service quality</li>
+                        <li>Develop new features and services</li>
+                        <li>Measure campaign effectiveness</li>
+                        <li>Conduct research and analysis</li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Legal Basis for Processing -->
+                <section class="privacy-section" id="section8">
+                    <h2>8. Legal Basis for Processing (GDPR)</h2>
+                    
+                    <p>For users in the European Economic Area (EEA), we process your personal data based on the following legal grounds:</p>
+                    
+                    <h3>8.1 Contractual Necessity</h3>
+                    <p>We process your data when necessary to perform our contract with you, including:</p>
+                    <ul>
+                        <li>Creating and managing your account</li>
+                        <li>Processing payments and transactions</li>
+                        <li>Facilitating service delivery between users</li>
+                        <li>Providing customer support</li>
+                    </ul>
+                    
+                    <h3>8.2 Legitimate Interests</h3>
+                    <p>We process data based on our legitimate interests, balanced against your rights, including:</p>
+                    <ul>
+                        <li>Platform security and fraud prevention</li>
+                        <li>Improving and optimizing our services</li>
+                        <li>Marketing similar services to existing users</li>
+                        <li>Conducting business analytics</li>
+                        <li>Enforcing our terms and policies</li>
+                    </ul>
+                    
+                    <h3>8.3 Consent</h3>
+                    <p>We process data based on your consent for:</p>
+                    <ul>
+                        <li>Marketing communications</li>
+                        <li>Certain types of cookies and tracking</li>
+                        <li>Processing sensitive information</li>
+                        <li>Sharing data with specific third parties</li>
+                    </ul>
+                    
+                    <h3>8.4 Legal Obligation</h3>
+                    <p>We process data to comply with legal obligations, such as:</p>
+                    <ul>
+                        <li>Tax reporting requirements</li>
+                        <li>Fraud prevention laws</li>
+                        <li>Response to legal requests</li>
+                        <li>Regulatory compliance</li>
+                    </ul>
+                </section>
+
+                <!-- Section 9: Data Sharing -->
+                <section class="privacy-section" id="section9">
+                    <h2>9. Data Sharing</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>LIMITED SHARING:</strong> We do not sell your personal data. We only share your information as described in this policy or with your consent.</p>
+                    </div>
+                    
+                    <h3>9.1 With Other Users</h3>
+                    <p>We share certain information between Startups and Pros to facilitate services:</p>
+                    <ul>
+                        <li><strong>Startup to Pro:</strong> Contact information, project requirements, business information</li>
+                        <li><strong>Pro to Startup:</strong> Professional profile, credentials, service offerings, reviews</li>
+                        <li><strong>Both Directions:</strong> Messages, project deliverables, feedback, ratings</li>
+                    </ul>
+                    
+                    <h3>9.2 With Service Providers</h3>
+                    <p>We share data with trusted service providers who assist in platform operations:</p>
+                    <table>
+                        <tr>
+                            <th>Service Provider</th>
+                            <th>Purpose</th>
+                            <th>Data Shared</th>
+                        </tr>
+                        <tr>
+                            <td>Payment Processors</td>
+                            <td>Payment processing and fraud detection</td>
+                            <td>Payment information, transaction data</td>
+                        </tr>
+                        <tr>
+                            <td>Hosting Services</td>
+                            <td>Platform infrastructure and data storage</td>
+                            <td>All platform data</td>
+                        </tr>
+                        <tr>
+                            <td>Analytics Providers</td>
+                            <td>Usage analysis and improvement</td>
+                            <td>Usage data, technical information</td>
+                        </tr>
+                        <tr>
+                            <td>Email Services</td>
+                            <td>Communication delivery</td>
+                            <td>Contact information, communication content</td>
+                        </tr>
+                        <tr>
+                            <td>Verification Services</td>
+                            <td>Identity and credential verification</td>
+                            <td>Identification documents, professional credentials</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>9.3 Legal and Safety Disclosures</h3>
+                    <p>We may disclose your information when required by law or to protect rights:</p>
+                    <ul>
+                        <li>To comply with legal obligations or court orders</li>
+                        <li>To protect the safety and security of our platform</li>
+                        <li>To prevent fraud, abuse, or illegal activities</li>
+                        <li>To defend our legal rights or property</li>
+                        <li>In connection with business transfers (mergers, acquisitions)</li>
+                    </ul>
+                    
+                    <h3>9.4 Aggregate and Anonymized Data</h3>
+                    <p>We may share aggregated or anonymized data that does not identify you personally, such as:</p>
+                    <ul>
+                        <li>Platform usage statistics</li>
+                        <li>Industry trends and insights</li>
+                        <li>Market research findings</li>
+                        <li>Service performance metrics</li>
+                    </ul>
+                </section>
+
+                <!-- Section 10: Data Security -->
+                <section class="privacy-section" id="section10">
+                    <h2>10. Data Security</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>SECURITY COMMITMENT:</strong> We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
+                    </div>
+                    
+                    <h3>10.1 Security Measures</h3>
+                    <p>Our security measures include:</p>
+                    <ul>
+                        <li><strong>Encryption:</strong> Data encryption in transit (TLS 1.2+) and at rest (AES-256)</li>
+                        <li><strong>Access Controls:</strong> Role-based access controls and authentication</li>
+                        <li><strong>Network Security:</strong> Firewalls, intrusion detection, DDoS protection</li>
+                        <li><strong>Physical Security:</strong> Secure data center facilities</li>
+                        <li><strong>Security Audits:</strong> Regular security assessments and penetration testing</li>
+                        <li><strong>Employee Training:</strong> Security awareness and data protection training</li>
+                        <li><strong>Incident Response:</strong> Established procedures for security incidents</li>
+                    </ul>
+                    
+                    <h3>10.2 Payment Security</h3>
+                    <p>For payment processing, we:</p>
+                    <ul>
+                        <li>Use PCI-DSS compliant payment processors</li>
+                        <li>Never store full credit card numbers on our servers</li>
+                        <li>Implement tokenization for payment data</li>
+                        <li>Conduct regular security audits of payment systems</li>
+                    </ul>
+                    
+                    <h3>10.3 User Security Responsibilities</h3>
+                    <p>You play a crucial role in protecting your information:</p>
+                    <ul>
+                        <li>Use strong, unique passwords for your account</li>
+                        <li>Enable two-factor authentication when available</li>
+                        <li>Keep your login credentials confidential</li>
+                        <li>Log out after using shared devices</li>
+                        <li>Report suspicious activity immediately</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <p><strong>NO GUARANTEE:</strong> While we implement robust security measures, no method of transmission over the Internet or electronic storage is 100% secure. We cannot guarantee absolute security.</p>
+                    </div>
+                    
+                    <h3>10.4 Data Breach Notification</h3>
+                    <p>In the event of a data breach that affects your personal data, we will:</p>
+                    <ul>
+                        <li>Notify you without undue delay</li>
+                        <li>Describe the nature of the breach</li>
+                        <li>Provide information about likely consequences</li>
+                        <li>Outline measures taken or proposed to address the breach</li>
+                        <li>Advise on steps you can take to protect yourself</li>
+                    </ul>
+                </section>
+
+                <!-- Section 11: Data Retention -->
+                <section class="privacy-section" id="section11">
+                    <h2>11. Data Retention</h2>
+                    
+                    <p>We retain personal data only for as long as necessary to fulfill the purposes for which it was collected, including to satisfy any legal, accounting, or reporting requirements.</p>
+                    
+                    <h3>11.1 Retention Periods</h3>
+                    <table>
+                        <tr>
+                            <th>Data Category</th>
+                            <th>Retention Period</th>
+                            <th>Rationale</th>
+                        </tr>
+                        <tr>
+                            <td>Account Information</td>
+                            <td>7 years after account closure</td>
+                            <td>Legal requirements, dispute resolution</td>
+                        </tr>
+                        <tr>
+                            <td>Transaction Records</td>
+                            <td>7 years after transaction</td>
+                            <td>Tax and financial regulations</td>
+                        </tr>
+                        <tr>
+                            <td>Communication Data</td>
+                            <td>5 years after conversation ends</td>
+                            <td>Dispute resolution, quality assurance</td>
+                        </tr>
+                        <tr>
+                            <td>Verification Documents</td>
+                            <td>5 years after last verification</td>
+                            <td>Regulatory compliance, fraud prevention</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing Preferences</td>
+                            <td>Until consent withdrawal</td>
+                            <td>User choice management</td>
+                        </tr>
+                        <tr>
+                            <td>Website Analytics</td>
+                            <td>26 months</td>
+                            <td>Business analysis, improvement</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>11.2 Deletion Procedures</h3>
+                    <p>When retention periods expire, we:</p>
+                    <ul>
+                        <li>Permanently delete data from active systems</li>
+                        <li>Securely erase data from backup systems</li>
+                        <li>Document deletion activities</li>
+                        <li>Retain only anonymized data for analytics</li>
+                    </ul>
+                    
+                    <h3>11.3 Account Deletion</h3>
+                    <p>When you delete your account:</p>
+                    <ul>
+                        <li>Your profile becomes inaccessible to other users</li>
+                        <li>We retain necessary data for legal compliance</li>
+                        <li>Transaction records remain for regulatory requirements</li>
+                        <li>Communications with other users may be retained</li>
+                        <li>We begin the data deletion process as described above</li>
+                    </ul>
+                </section>
+
+                <!-- Section 12: International Transfers -->
+                <section class="privacy-section" id="section12">
+                    <h2>12. International Data Transfers</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>CROSS-BORDER TRANSFERS:</strong> Your personal data may be transferred to, stored, and processed in countries other than your country of residence.</p>
+                    </div>
+                    
+                    <h3>12.1 Transfer Locations</h3>
+                    <p>We operate globally and may transfer data to:</p>
+                    <ul>
+                        <li><strong>United States:</strong> Our primary operations and data centers</li>
+                        <li><strong>European Union:</strong> For EU user data processing</li>
+                        <li><strong>Other Countries:</strong> Where our service providers operate</li>
+                    </ul>
+                    
+                    <h3>12.2 Transfer Safeguards</h3>
+                    <p>When transferring data internationally, we use appropriate safeguards:</p>
+                    <ul>
+                        <li><strong>Standard Contractual Clauses:</strong> EU-approved data transfer mechanisms</li>
+                        <li><strong>Adequacy Decisions:</strong> Transfers to countries with adequate data protection</li>
+                        <li><strong>Binding Corporate Rules:</strong> For intra-organization transfers</li>
+                        <li><strong>Additional Safeguards:</strong> Technical and organizational measures</li>
+                    </ul>
+                    
+                    <h3>12.3 Your Rights Regarding Transfers</h3>
+                    <p>If you are located in the EEA, UK, or Switzerland, you have the right to:</p>
+                    <ul>
+                        <li>Request information about international transfers</li>
+                        <li>Receive a copy of transfer safeguards</li>
+                        <li>Object to specific transfers (where applicable)</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13: Your Privacy Rights -->
+                <section class="privacy-section" id="section13">
+                    <h2>13. Your Privacy Rights</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>YOUR RIGHTS:</strong> Depending on your location, you may have certain rights regarding your personal data. We will respond to all legitimate requests within the timeframes required by law.</p>
+                    </div>
+                    
+                    <h3>13.1 General Rights</h3>
+                    <p>You may have the right to:</p>
+                    <table>
+                        <tr>
+                            <th>Right</th>
+                            <th>Description</th>
+                            <th>How to Exercise</th>
+                        </tr>
+                        <tr>
+                            <td>Access</td>
+                            <td>Request a copy of your personal data</td>
+                            <td>Account settings or written request</td>
+                        </tr>
+                        <tr>
+                            <td>Correction</td>
+                            <td>Correct inaccurate or incomplete data</td>
+                            <td>Update profile or contact support</td>
+                        </tr>
+                        <tr>
+                            <td>Deletion</td>
+                            <td>Request deletion of your data</td>
+                            <td>Account deletion or written request</td>
+                        </tr>
+                        <tr>
+                            <td>Restriction</td>
+                            <td>Limit processing of your data</td>
+                            <td>Written request to DPO</td>
+                        </tr>
+                        <tr>
+                            <td>Portability</td>
+                            <td>Receive your data in a portable format</td>
+                            <td>Written request to DPO</td>
+                        </tr>
+                        <tr>
+                            <td>Objection</td>
+                            <td>Object to certain processing</td>
+                            <td>Account settings or written request</td>
+                        </tr>
+                        <tr>
+                            <td>Withdraw Consent</td>
+                            <td>Withdraw consent for processing</td>
+                            <td>Account settings or unsubscribe links</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>13.2 CCPA Rights (California)</h3>
+                    <p>If you are a California resident, you have additional rights under CCPA:</p>
+                    <ul>
+                        <li><strong>Right to Know:</strong> What personal information we collect and how we use it</li>
+                        <li><strong>Right to Delete:</strong> Request deletion of personal information</li>
+                        <li><strong>Right to Opt-Out:</strong> Opt-out of sale of personal information (we do not sell data)</li>
+                        <li><strong>Right to Non-Discrimination:</strong> Not be discriminated against for exercising rights</li>
+                    </ul>
+                    
+                    <h3>13.3 Exercising Your Rights</h3>
+                    <p>To exercise your rights:</p>
+                    <ol>
+                        <li>Contact us through your account settings or at dpo@bizconnectpro.com</li>
+                        <li>Provide sufficient information to verify your identity</li>
+                        <li>Specify the right(s) you wish to exercise</li>
+                        <li>We will respond within the timeframe required by law (typically 30-45 days)</li>
+                    </ol>
+                    
+                    <h3>13.4 Appeals Process</h3>
+                    <p>If we deny your request, you may:</p>
+                    <ul>
+                        <li>Request an explanation for the denial</li>
+                        <li>Appeal the decision through our appeals process</li>
+                        <li>Contact the relevant data protection authority</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Cookies & Tracking -->
+                <section class="privacy-section" id="section14">
+                    <h2>14. Cookies & Tracking Technologies</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>COOKIE NOTICE:</strong> We use cookies and similar technologies to enhance your experience, analyze platform usage, and personalize content.</p>
+                    </div>
+                    
+                    <!-- Cookie Preferences -->
+                    <div class="cookie-preferences" id="cookiePreferences">
+                        <h3>Cookie Preferences</h3>
+                        
+                        <div class="cookie-type">
+                            <div class="cookie-header">
+                                <div>
+                                    <h4>Essential Cookies</h4>
+                                    <p>Required for platform functionality. Cannot be disabled.</p>
+                                </div>
+                                <div class="cookie-toggle">
+                                    <span>Always Active</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked disabled>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p>These cookies are necessary for the platform to function and cannot be switched off. They are usually only set in response to actions made by you such as setting your privacy preferences, logging in, or filling in forms.</p>
+                        </div>
+                        
+                        <div class="cookie-type">
+                            <div class="cookie-header">
+                                <div>
+                                    <h4>Performance Cookies</h4>
+                                    <p>Help us understand how visitors interact with our platform.</p>
+                                </div>
+                                <div class="cookie-toggle">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="performanceCookies" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p>These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our platform. They help us to know which pages are the most and least popular and see how visitors move around the platform.</p>
+                        </div>
+                        
+                        <div class="cookie-type">
+                            <div class="cookie-header">
+                                <div>
+                                    <h4>Functional Cookies</h4>
+                                    <p>Enable enhanced functionality and personalization.</p>
+                                </div>
+                                <div class="cookie-toggle">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="functionalCookies" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p>These cookies enable the platform to provide enhanced functionality and personalization. They may be set by us or by third-party providers whose services we have added to our pages.</p>
+                        </div>
+                        
+                        <div class="cookie-type">
+                            <div class="cookie-header">
+                                <div>
+                                    <h4>Marketing Cookies</h4>
+                                    <p>Used to track visitors across websites for marketing.</p>
+                                </div>
+                                <div class="cookie-toggle">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="marketingCookies">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p>These cookies may be set through our platform by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant advertisements on other sites.</p>
+                        </div>
+                        
+                        <div style="margin-top: 30px; text-align: center;">
+                            <button class="btn-primary btn" onclick="saveCookiePreferences()">Save Cookie Preferences</button>
+                            <button class="btn-outline btn" onclick="rejectAllCookies()" style="margin-left: 15px;">Reject All Non-Essential</button>
+                        </div>
+                    </div>
+                    
+                    <h3>14.1 Types of Cookies We Use</h3>
+                    <table>
+                        <tr>
+                            <th>Cookie Type</th>
+                            <th>Purpose</th>
+                            <th>Duration</th>
+                        </tr>
+                        <tr>
+                            <td>Session Cookies</td>
+                            <td>Maintain user session and security</td>
+                            <td>Session duration</td>
+                        </tr>
+                        <tr>
+                            <td>Authentication Cookies</td>
+                            <td>Identify logged-in users</td>
+                            <td>Up to 30 days</td>
+                        </tr>
+                        <tr>
+                            <td>Preference Cookies</td>
+                            <td>Remember user settings and preferences</td>
+                            <td>Up to 1 year</td>
+                        </tr>
+                        <tr>
+                            <td>Analytics Cookies</td>
+                            <td>Track platform usage and performance</td>
+                            <td>Up to 2 years</td>
+                        </tr>
+                        <tr>
+                            <td>Advertising Cookies</td>
+                            <td>Deliver relevant advertisements</td>
+                            <td>Up to 1 year</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>14.2 Third-Party Cookies</h3>
+                    <p>We may allow third parties to set cookies for:</p>
+                    <ul>
+                        <li><strong>Analytics:</strong> Google Analytics, Mixpanel</li>
+                        <li><strong>Advertising:</strong> Facebook Pixel, Google Ads</li>
+                        <li><strong>Functionality:</strong> Intercom, Hotjar</li>
+                        <li><strong>Payment Processing:</strong> Stripe, PayPal</li>
+                    </ul>
+                    
+                    <h3>14.3 Managing Cookies</h3>
+                    <p>You can manage cookies through:</p>
+                    <ul>
+                        <li><strong>Browser Settings:</strong> Most browsers allow you to control cookies</li>
+                        <li><strong>Platform Settings:</strong> Use the cookie preferences above</li>
+                        <li><strong>Opt-Out Tools:</strong> Industry opt-out programs like DAA or NAI</li>
+                        <li><strong>Do Not Track:</strong> We respect Do Not Track browser signals</li>
+                    </ul>
+                </section>
+
+                <!-- Section 15: Children's Privacy -->
+                <section class="privacy-section" id="section15">
+                    <h2>15. Children's Privacy</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>AGE RESTRICTION:</strong> Our platform is not intended for children under 18 years of age. We do not knowingly collect personal information from children.</p>
+                    </div>
+                    
+                    <h3>15.1 Age Verification</h3>
+                    <p>During account registration, we verify that users are at least 18 years old. If we become aware that we have collected personal information from a child under 18, we will take steps to delete that information.</p>
+                    
+                    <h3>15.2 Parental Rights</h3>
+                    <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately at dpo@bizconnectpro.com.</p>
+                    
+                    <h3>15.3 COPPA Compliance</h3>
+                    <p>We comply with the Children's Online Privacy Protection Act (COPPA) and do not knowingly collect personal information from children under 13.</p>
+                </section>
+
+                <!-- Section 16: Changes to Policy -->
+                <section class="privacy-section" id="section16">
+                    <h2>16. Changes to This Privacy Policy</h2>
+                    
+                    <h3>16.1 Update Process</h3>
+                    <p>We may update this Privacy Policy from time to time. When we make changes, we will:</p>
+                    <ul>
+                        <li>Post the updated policy on this page</li>
+                        <li>Update the "Last Updated" date at the top</li>
+                        <li>Notify you of material changes via email or platform notification</li>
+                        <li>Provide advance notice for significant changes (typically 30 days)</li>
+                    </ul>
+                    
+                    <h3>16.2 Review Recommendations</h3>
+                    <p>We encourage you to review this Privacy Policy periodically to stay informed about how we protect your information.</p>
+                    
+                    <h3>16.3 Continued Use</h3>
+                    <p>Your continued use of the BizConnect Pro platform after any changes to this Privacy Policy constitutes your acceptance of those changes.</p>
+                </section>
+
+                <!-- Section 17: Contact Information -->
+                <section class="privacy-section" id="section17">
+                    <h2>17. Contact Information</h2>
+                    
+                    <!-- Contact DPO -->
+                    <div class="contact-dpo">
+                        <h3>Contact Our Data Protection Team</h3>
+                        <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <strong>Data Protection Officer</strong><br>
+                                    dpo@bizconnectpro.com<br>
+                                    (555) 987-6543
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div>
+                                    <strong>Mailing Address</strong><br>
+                                    BizConnect Pro Inc.<br>
+                                    Attn: Data Protection Officer<br>
+                                    123 Business Ave, Suite 100<br>
+                                    Wilmington, DE 19801
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div>
+                                    <strong>Customer Support</strong><br>
+                                    support@bizconnectpro.com<br>
+                                    (555) 123-4567
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>17.1 Response Timeframes</h3>
+                    <p>We strive to respond to all privacy-related inquiries within:</p>
+                    <ul>
+                        <li><strong>General Inquiries:</strong> 3-5 business days</li>
+                        <li><strong>Data Rights Requests:</strong> 30-45 days as required by law</li>
+                        <li><strong>Urgent Matters:</strong> Within 24 hours for security issues</li>
+                    </ul>
+                </section>
+
+                <!-- Section 18: Compliance Frameworks -->
+                <section class="privacy-section" id="section18">
+                    <h2>18. Compliance Frameworks</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>GLOBAL COMPLIANCE:</strong> We adhere to major privacy frameworks to protect user data worldwide.</p>
+                    </div>
+                    
+                    <h3>18.1 GDPR Compliance</h3>
+                    <p>For users in the European Economic Area (EEA), United Kingdom, and Switzerland:</p>
+                    <ul>
+                        <li>We comply with GDPR requirements</li>
+                        <li>We have appointed a Data Protection Officer</li>
+                        <li>We use Standard Contractual Clauses for data transfers</li>
+                        <li>We respect all GDPR data subject rights</li>
+                    </ul>
+                    
+                    <h3>18.2 CCPA Compliance</h3>
+                    <p>For California residents:</p>
+                    <ul>
+                        <li>We comply with CCPA requirements</li>
+                        <li>We do not sell personal information</li>
+                        <li>We provide opt-out mechanisms for data sharing</li>
+                        <li>We honor all CCPA consumer rights</li>
+                    </ul>
+                    
+                    <h3>18.3 Other Regulations</h3>
+                    <p>We also comply with:</p>
+                    <ul>
+                        <li><strong>LGPD (Brazil):</strong> Lei Geral de Proteção de Dados</li>
+                        <li><strong>PIPEDA (Canada):</strong> Personal Information Protection and Electronic Documents Act</li>
+                        <li><strong>APP (Australia):</strong> Australian Privacy Principles</li>
+                        <li><strong>PDPA (Singapore):</strong> Personal Data Protection Act</li>
+                    </ul>
+                    
+                    <h3>18.4 Regulatory Authorities</h3>
+                    <p>You have the right to lodge a complaint with a supervisory authority:</p>
+                    <ul>
+                        <li><strong>EU:</strong> Your local data protection authority</li>
+                        <li><strong>UK:</strong> Information Commissioner's Office (ICO)</li>
+                        <li><strong>Switzerland:</strong> Federal Data Protection and Information Commissioner (FDPIC)</li>
+                        <li><strong>California:</strong> California Attorney General</li>
+                    </ul>
+                </section>
+
+                <!-- Last Updated -->
+                <div class="last-updated">
+                    <p><strong>Last Updated:</strong> November 1, 2023</p>
+                    <p><strong>Effective Date:</strong> November 1, 2023</p>
+                    <p>This Privacy Policy replaces all previous versions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BizConnect Pro</h3>
+                    <p>Connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR Compliance</a></li>
+                        <li><a href="#">Data Processing Agreement</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> dpo@bizconnectpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BizConnect Pro. All rights reserved. | <a href="#" style="color: #94a3b8;">Privacy Policy</a> | <a href="#" style="color: #94a3b8;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Smooth scrolling for privacy navigation
+        document.querySelectorAll('.privacy-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.privacy-nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to section
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight current section while scrolling
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.privacy-section');
+            const navLinks = document.querySelectorAll('.privacy-nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Cookie preferences management
+        function saveCookiePreferences() {
+            const performanceCookies = document.getElementById('performanceCookies').checked;
+            const functionalCookies = document.getElementById('functionalCookies').checked;
+            const marketingCookies = document.getElementById('marketingCookies').checked;
+            
+            // Save preferences to localStorage
+            const preferences = {
+                performance: performanceCookies,
+                functional: functionalCookies,
+                marketing: marketingCookies,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+            
+            // Show confirmation
+            alert('Cookie preferences saved successfully!');
+            
+            // Apply preferences (in a real implementation, this would manage actual cookies)
+            applyCookiePreferences(preferences);
+        }
+
+        function rejectAllCookies() {
+            document.getElementById('performanceCookies').checked = false;
+            document.getElementById('functionalCookies').checked = false;
+            document.getElementById('marketingCookies').checked = false;
+            
+            saveCookiePreferences();
+        }
+
+        function applyCookiePreferences(preferences) {
+                // This function would manage actual cookies based on preferences
+                // In a real implementation, this would set/remove cookies
+                console.log('Applying cookie preferences:', preferences);
+                
+                // Example: Disable Google Analytics if performance cookies are rejected
+                if (!preferences.performance) {
+                    // Disable analytics tracking
+                    window['ga-disable-UA-XXXXX-Y'] = true;
+
+                    // Optionally delete analytics cookies
+                    deleteCookie('_ga');
+                    deleteCookie('_gid');
+                    deleteCookie('_gat');
+                }
+                
+                // Example: Disable marketing cookies
+                if (!preferences.marketing) {
+                    // Remove marketing cookies such as advertising/tracking
+                    deleteCookie('_fbp');
+                    deleteCookie('_gcl_au');
+                    deleteCookie('_uetsid');
+                    deleteCookie('_uetvid');
+
+                    // Disable marketing scripts if loaded dynamically
+                    if (window.adScriptLoaded) {
+                        window.adScriptLoaded = false;
+                        // Remove any inserted marketing script tags
+                        document.querySelectorAll('script[data-marketing="true"]').forEach(el => el.remove());
+                    }
+                }
+
+                // Example: Enable or disable functional cookies (if applicable)
+                if (!preferences.functional) {
+                    // Remove optional functional cookies
+                    deleteCookie('site_preferences');
+                    deleteCookie('chat_widget');
+                }
+
+                // Helper function to delete cookies
+                function deleteCookie(name) {
+                    document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+                }
+        
+        }
+
+    </script>
+
+  </body>
+</html>      
+    
+
+        

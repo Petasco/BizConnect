@@ -1,0 +1,1718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizConnect Pro | Connect Startups with Business Experts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0d635c;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions a {
+            margin-left: 20px;
+        }
+
+        .user-actions .btn {
+            padding: 10px 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            background-color: #dbeafe;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Services Preview */
+        .services-preview {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            height: 180px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-category {
+            display: inline-block;
+            background-color: #f0f9ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Page-specific styles */
+        .page-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .page-content {
+            padding: 80px 0;
+        }
+
+        /* About Us Page */
+        .about-story {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .about-story-image {
+            flex: 1;
+        }
+
+        .about-story-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-story-text {
+            flex: 1;
+        }
+
+        .about-story-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-item {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form form {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            background-color: #dbeafe;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Services Page */
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* User Profile Page */
+        .profile-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-sidebar {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .profile-main {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Login & Signup Pages */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .auth-box {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 500px;
+            padding: 50px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+        }
+
+        .auth-toggle a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-story {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transition: left 0.3s ease;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .user-actions {
+                display: none;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .page-header {
+                padding: 60px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .auth-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="loadPage('home')">
+                    <i class="fas fa-handshake"></i> BizConnect Pro
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active" onclick="loadPage('home')">Home</a></li>
+                    <li><a href="#" onclick="loadPage('services')">Services</a></li>
+                    <li><a href="#" onclick="loadPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="loadPage('contact')">Contact</a></li>
+                    <li><a href="#" onclick="loadPage('profile')">Profile</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <a href="#" class="btn-outline btn" onclick="loadPage('login')">Login</a>
+                    <a href="#" class="btn-primary btn" onclick="loadPage('signup')">Sign Up</a>
+                </div>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Content Container -->
+    <main id="pageContent">
+        <!-- Home Page (Default) -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Connect Your Startup with Experienced Business Professionals</h1>
+                        <p>BizConnect Pro is the premier marketplace where startups find the expert guidance they need. From consultation to full startup guides, connect with proven business professionals who have been there before.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn-primary btn" onclick="loadPage('services')">Find Services</a>
+                            <a href="#" class="btn-outline btn" onclick="loadPage('signup')">Become a Pro</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-chart-line" style="font-size: 300px; color: #2563eb;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How BizConnect Pro Works</h2>
+                    <p>Get connected with business professionals in just a few simple steps</p>
+                </div>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Create Your Profile</h3>
+                        <p>Sign up as a startup seeking guidance or as a business professional offering services.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Find & Connect</h3>
+                        <p>Browse services by category, read reviews, and connect with the right professional for your needs.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Secure Transaction</h3>
+                        <p>Use our secure payment system with escrow protection to ensure a safe transaction for both parties.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-preview">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Popular Business Services</h2>
+                    <p>Explore our most in-demand services from verified business professionals</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service cards will be populated by JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn-primary btn" onclick="loadPage('services')">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Success Stories</h2>
+                    <p>Hear from startups and professionals who found success through BizConnect Pro</p>
+                </div>
+                
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "Using BizConnect Pro, I found an experienced mentor who guided me through the process of launching my SaaS product. Without their expertise, I would have made costly mistakes in my go-to-market strategy."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Founder, TechFlow Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BizConnect Pro</h3>
+                    <p>Connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="loadPage('home')">Home</a></li>
+                        <li><a href="#" onclick="loadPage('services')">Services</a></li>
+                        <li><a href="#" onclick="loadPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="loadPage('contact')">Contact</a></li>
+                        <li><a href="#" onclick="loadPage('profile')">My Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Business Consultation</a></li>
+                        <li><a href="#">Startup Guides</a></li>
+                        <li><a href="#">Market Research</a></li>
+                        <li><a href="#">Financial Planning</a></li>
+                        <li><a href="#">Marketing Strategy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@bizconnectpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BizConnect Pro. All rights reserved. | <a href="#" style="color: #94a3b8;">Privacy Policy</a> | <a href="#" style="color: #94a3b8;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Sample services data
+        const services = [
+            {
+                id: 1,
+                title: "Startup Business Plan Development",
+                category: "Business Planning",
+                description: "Comprehensive business plan development tailored to your startup idea, including market analysis, financial projections, and growth strategy.",
+                price: "$499",
+                icon: "fas fa-file-contract"
+            },
+            {
+                id: 2,
+                title: "Market Entry Strategy Consultation",
+                category: "Strategy",
+                description: "2-hour consultation to develop a market entry strategy for your product or service, including competitor analysis and positioning.",
+                price: "$299",
+                icon: "fas fa-chess-board"
+            },
+            {
+                id: 3,
+                title: "Financial Modeling & Projections",
+                category: "Finance",
+                description: "Create detailed 3-year financial projections and models to attract investors and guide your financial decisions.",
+                price: "$399",
+                icon: "fas fa-chart-pie"
+            },
+            {
+                id: 4,
+                title: "Digital Marketing Launch Package",
+                category: "Marketing",
+                description: "Complete digital marketing strategy for your startup launch including SEO, social media, and content marketing plan.",
+                price: "$599",
+                icon: "fas fa-bullhorn"
+            },
+            {
+                id: 5,
+                title: "Investor Pitch Deck Development",
+                category: "Funding",
+                description: "Professionally designed investor pitch deck that clearly communicates your value proposition and growth potential.",
+                price: "$449",
+                icon: "fas fa-presentation"
+            },
+            {
+                id: 6,
+                title: "Legal Structure Consultation",
+                category: "Legal",
+                description: "Guidance on choosing the right legal structure for your business (LLC, Corp, etc.) and initial setup assistance.",
+                price: "$249",
+                icon: "fas fa-balance-scale"
+            }
+        ];
+
+        // Populate services on home page
+        function populateServices() {
+            const servicesGrid = document.querySelector('.services-grid');
+            if (!servicesGrid) return;
+            
+            servicesGrid.innerHTML = '';
+            
+            // Show only 4 services on home page
+            const homeServices = services.slice(0, 4);
+            
+            homeServices.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-image">
+                        <i class="${service.icon}"></i>
+                    </div>
+                    <div class="service-content">
+                        <span class="service-category">${service.category}</span>
+                        <h3>${service.title}</h3>
+                        <p>${service.description}</p>
+                        <div class="service-footer">
+                            <div class="service-price">${service.price}</div>
+                            <a href="#" class="btn-primary btn" style="padding: 8px 16px; font-size: 14px;">View Details</a>
+                        </div>
+                    </div>
+                `;
+                servicesGrid.appendChild(serviceCard);
+            });
+        }
+
+        // Page loading system
+        function loadPage(page) {
+            const pageContent = document.getElementById('pageContent');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.toLowerCase().includes(page.toLowerCase())) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            document.querySelector('.mobile-menu-btn i').classList.remove('fa-times');
+            document.querySelector('.mobile-menu-btn i').classList.add('fa-bars');
+            
+            // Load page content
+            switch(page) {
+                case 'home':
+                    pageContent.innerHTML = `
+                        <section class="hero">
+                            <div class="container">
+                                <div class="hero-content">
+                                    <div class="hero-text">
+                                        <h1>Connect Your Startup with Experienced Business Professionals</h1>
+                                        <p>BizConnect Pro is the premier marketplace where startups find the expert guidance they need. From consultation to full startup guides, connect with proven business professionals who have been there before.</p>
+                                        <div class="hero-buttons">
+                                            <a href="#" class="btn-primary btn" onclick="loadPage('services')">Find Services</a>
+                                            <a href="#" class="btn-outline btn" onclick="loadPage('signup')">Become a Pro</a>
+                                        </div>
+                                    </div>
+                                    <div class="hero-image">
+                                        <i class="fas fa-chart-line" style="font-size: 300px; color: #2563eb;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="how-it-works">
+                            <div class="container">
+                                <div class="section-header">
+                                    <h2>How BizConnect Pro Works</h2>
+                                    <p>Get connected with business professionals in just a few simple steps</p>
+                                </div>
+                                
+                                <div class="steps">
+                                    <div class="step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <h3>Create Your Profile</h3>
+                                        <p>Sign up as a startup seeking guidance or as a business professional offering services.</p>
+                                    </div>
+                                    
+                                    <div class="step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                        <h3>Find & Connect</h3>
+                                        <p>Browse services by category, read reviews, and connect with the right professional for your needs.</p>
+                                    </div>
+                                    
+                                    <div class="step">
+                                        <div class="step-icon">
+                                            <i class="fas fa-handshake"></i>
+                                        </div>
+                                        <h3>Secure Transaction</h3>
+                                        <p>Use our secure payment system with escrow protection to ensure a safe transaction for both parties.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="services-preview">
+                            <div class="container">
+                                <div class="section-header">
+                                    <h2>Popular Business Services</h2>
+                                    <p>Explore our most in-demand services from verified business professionals</p>
+                                </div>
+                                
+                                <div class="services-grid">
+                                    <!-- Services populated by JavaScript -->
+                                </div>
+                                
+                                <div style="text-align: center; margin-top: 40px;">
+                                    <a href="#" class="btn-primary btn" onclick="loadPage('services')">View All Services</a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="testimonials">
+                            <div class="container">
+                                <div class="section-header">
+                                    <h2>Success Stories</h2>
+                                    <p>Hear from startups and professionals who found success through BizConnect Pro</p>
+                                </div>
+                                
+                                <div class="testimonial-slider">
+                                    <div class="testimonial">
+                                        <div class="testimonial-text">
+                                            "Using BizConnect Pro, I found an experienced mentor who guided me through the process of launching my SaaS product. Without their expertise, I would have made costly mistakes in my go-to-market strategy."
+                                        </div>
+                                        <div class="testimonial-author">
+                                            <div class="author-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="author-info">
+                                                <h4>Sarah Johnson</h4>
+                                                <p>Founder, TechFlow Solutions</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    populateServices();
+                    break;
+                    
+                case 'services':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>Business Services Marketplace</h1>
+                                <p>Find the perfect service to guide your startup journey</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="services-header">
+                                    <h2 style="font-size: 2rem;">All Services</h2>
+                                    <div class="category-filter">
+                                        <button class="category-btn active" onclick="filterServices('all')">All</button>
+                                        <button class="category-btn" onclick="filterServices('Business Planning')">Business Planning</button>
+                                        <button class="category-btn" onclick="filterServices('Strategy')">Strategy</button>
+                                        <button class="category-btn" onclick="filterServices('Finance')">Finance</button>
+                                        <button class="category-btn" onclick="filterServices('Marketing')">Marketing</button>
+                                        <button class="category-btn" onclick="filterServices('Funding')">Funding</button>
+                                        <button class="category-btn" onclick="filterServices('Legal')">Legal</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="services-grid" id="allServicesGrid">
+                                    <!-- All services will be populated here -->
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    populateAllServices();
+                    break;
+                    
+                case 'about':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>About BizConnect Pro</h1>
+                                <p>Connecting startups with experienced business professionals since 2020</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="about-story">
+                                    <div class="about-story-image">
+                                        <i class="fas fa-users" style="font-size: 300px; color: #2563eb;"></i>
+                                    </div>
+                                    <div class="about-story-text">
+                                        <h2>Our Story</h2>
+                                        <p>BizConnect Pro was founded in 2020 by a group of entrepreneurs who struggled to find reliable, experienced guidance when starting their own businesses. We realized that while there were many talented business professionals with valuable knowledge, there was no centralized platform connecting them with startups who needed their expertise.</p>
+                                        <p>Today, we've grown into the leading marketplace for business services, with thousands of successful connections made between startups and business professionals across dozens of industries.</p>
+                                        
+                                        <div class="about-values">
+                                            <div class="value-item">
+                                                <h3><i class="fas fa-bullseye" style="color: var(--primary); margin-right: 10px;"></i> Our Mission</h3>
+                                                <p>To democratize access to business expertise by creating meaningful connections between startups and experienced professionals.</p>
+                                            </div>
+                                            <div class="value-item">
+                                                <h3><i class="fas fa-eye" style="color: var(--primary); margin-right: 10px;"></i> Our Vision</h3>
+                                                <p>A world where every startup has access to the guidance they need to succeed, regardless of their location or network.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    break;
+                    
+                case 'contact':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>Contact Us</h1>
+                                <p>Get in touch with our team for any questions or support</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="contact-container">
+                                    <div class="contact-info">
+                                        <h2 style="margin-bottom: 30px;">Get In Touch</h2>
+                                        <p style="margin-bottom: 40px;">Have questions about our platform or need assistance? Our team is here to help you connect with the right business professionals or optimize your service offerings.</p>
+                                        
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Our Office</h3>
+                                                <p>123 Business Ave, Suite 100<br>San Francisco, CA 94107</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-phone"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Phone Number</h3>
+                                                <p>(555) 123-4567<br>Mon-Fri, 9am-6pm PST</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-envelope"></i>
+                                            </div>
+                                            <div>
+                                                <h3>Email Address</h3>
+                                                <p>info@bizconnectpro.com<br>support@bizconnectpro.com</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-form">
+                                        <form id="contactForm">
+                                            <h2 style="margin-bottom: 25px;">Send Us a Message</h2>
+                                            
+                                            <div class="form-group">
+                                                <label for="name">Full Name</label>
+                                                <input type="text" id="name" name="name" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="email">Email Address</label>
+                                                <input type="email" id="email" name="email" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="subject">Subject</label>
+                                                <select id="subject" name="subject" required>
+                                                    <option value="">Select a subject</option>
+                                                    <option value="general">General Inquiry</option>
+                                                    <option value="support">Technical Support</option>
+                                                    <option value="partnership">Partnership Opportunity</option>
+                                                    <option value="feedback">Platform Feedback</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="message">Message</label>
+                                                <textarea id="message" name="message" rows="5" required></textarea>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn-primary btn" style="width: 100%;">Send Message</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    
+                    // Add form submission handler
+                    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        alert('Thank you for your message! We will get back to you within 24 hours.');
+                        this.reset();
+                    });
+                    break;
+                    
+                case 'profile':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>My Profile</h1>
+                                <p>Manage your account, services, and connections</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="profile-container">
+                                    <div class="profile-sidebar">
+                                        <div class="profile-avatar">
+                                            <i class="fas fa-user-tie"></i>
+                                        </div>
+                                        <h2>Alex Johnson</h2>
+                                        <p style="color: var(--gray); margin-bottom: 20px;">Startup Founder</p>
+                                        <p style="margin-bottom: 20px;">Member since: March 2022</p>
+                                        
+                                        <div class="profile-stats">
+                                            <div class="stat-item">
+                                                <div class="stat-value">12</div>
+                                                <div class="stat-label">Services Used</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">5</div>
+                                                <div class="stat-label">Connections</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <a href="#" class="btn-primary btn" style="width: 100%; margin-bottom: 15px;">Edit Profile</a>
+                                        <a href="#" class="btn-outline btn" style="width: 100%;">Account Settings</a>
+                                    </div>
+                                    
+                                    <div class="profile-main">
+                                        <div class="profile-tabs">
+                                            <button class="tab-btn active" onclick="switchTab('services')">My Services</button>
+                                            <button class="tab-btn" onclick="switchTab('bookings')">My Bookings</button>
+                                            <button class="tab-btn" onclick="switchTab('messages')">Messages</button>
+                                            <button class="tab-btn" onclick="switchTab('reviews')">Reviews</button>
+                                        </div>
+                                        
+                                        <div id="servicesTab" class="tab-content active">
+                                            <h3>Services You're Offering</h3>
+                                            <p style="margin-bottom: 20px;">You're currently viewing services as a startup. <a href="#" style="color: var(--primary);">Switch to Professional Mode</a> to offer your own services.</p>
+                                            
+                                            <h3 style="margin-top: 30px;">Recent Services Purchased</h3>
+                                            <div class="services-grid" style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); margin-top: 20px;">
+                                                <!-- Purchased services will go here -->
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="bookingsTab" class="tab-content">
+                                            <h3>Upcoming Consultations</h3>
+                                            <p>You have no upcoming consultations scheduled.</p>
+                                            
+                                            <h3 style="margin-top: 30px;">Past Bookings</h3>
+                                            <p>View your past service bookings and consultations.</p>
+                                        </div>
+                                        
+                                        <div id="messagesTab" class="tab-content">
+                                            <h3>Messages</h3>
+                                            <p>Your message inbox will appear here.</p>
+                                        </div>
+                                        
+                                        <div id="reviewsTab" class="tab-content">
+                                            <h3>Your Reviews</h3>
+                                            <p>Reviews you've received will appear here.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    break;
+                    
+                case 'login':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>Login to Your Account</h1>
+                                <p>Access your BizConnect Pro dashboard</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="auth-container">
+                                    <div class="auth-box">
+                                        <div class="auth-header">
+                                            <h2>Welcome Back</h2>
+                                            <p>Sign in to access your account</p>
+                                        </div>
+                                        
+                                        <form id="loginForm">
+                                            <div class="form-group">
+                                                <label for="loginEmail">Email Address</label>
+                                                <input type="email" id="loginEmail" name="email" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="loginPassword">Password</label>
+                                                <input type="password" id="loginPassword" name="password" required>
+                                            </div>
+                                            
+                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                                                <div>
+                                                    <input type="checkbox" id="remember" name="remember">
+                                                    <label for="remember" style="margin-left: 5px;">Remember me</label>
+                                                </div>
+                                                <a href="#" style="color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn-primary btn" style="width: 100%;">Login</button>
+                                            
+                                            <div class="auth-toggle">
+                                                <p>Don't have an account? <a href="#" onclick="loadPage('signup')">Sign up here</a></p>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    
+                    document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        alert('Login successful! Redirecting to your dashboard...');
+                        loadPage('profile');
+                    });
+                    break;
+                    
+                case 'signup':
+                    pageContent.innerHTML = `
+                        <section class="page-header">
+                            <div class="container">
+                                <h1>Create Your Account</h1>
+                                <p>Join BizConnect Pro as a startup or business professional</p>
+                            </div>
+                        </section>
+                        
+                        <section class="page-content">
+                            <div class="container">
+                                <div class="auth-container">
+                                    <div class="auth-box">
+                                        <div class="auth-header">
+                                            <h2>Get Started</h2>
+                                            <p>Create your account in less than 2 minutes</p>
+                                        </div>
+                                        
+                                        <form id="signupForm">
+                                            <div class="form-group">
+                                                <label for="userType">I am a:</label>
+                                                <select id="userType" name="userType" required>
+                                                    <option value="">Select account type</option>
+                                                    <option value="startup">Startup Seeking Guidance</option>
+                                                    <option value="professional">Business Professional</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="fullName">Full Name</label>
+                                                <input type="text" id="fullName" name="fullName" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="signupEmail">Email Address</label>
+                                                <input type="email" id="signupEmail" name="email" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="signupPassword">Password</label>
+                                                <input type="password" id="signupPassword" name="password" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="confirmPassword">Confirm Password</label>
+                                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <input type="checkbox" id="terms" name="terms" required>
+                                                <label for="terms">I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a></label>
+                                            </div>
+                                            
+                                            <button type="submit" class="btn-primary btn" style="width: 100%;">Create Account</button>
+                                            
+                                            <div class="auth-toggle">
+                                                <p>Already have an account? <a href="#" onclick="loadPage('login')">Login here</a></p>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                    
+                    document.getElementById('signupForm')?.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const password = document.getElementById('signupPassword').value;
+                        const confirmPassword = document.getElementById('confirmPassword').value;
+                        
+                        if (password !== confirmPassword) {
+                            alert('Passwords do not match!');
+                            return;
+                        }
+                        
+                        alert('Account created successfully! Welcome to BizConnect Pro.');
+                        loadPage('profile');
+                    });
+                    break;
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Filter services by category
+        function filterServices(category) {
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === category || (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            const allServicesGrid = document.getElementById('allServicesGrid');
+            if (!allServicesGrid) return;
+            
+            allServicesGrid.innerHTML = '';
+            
+            const filteredServices = category === 'all' 
+                ? services 
+                : services.filter(service => service.category === category);
+            
+            filteredServices.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-image">
+                        <i class="${service.icon}"></i>
+                    </div>
+                    <div class="service-content">
+                        <span class="service-category">${service.category}</span>
+                        <h3>${service.title}</h3>
+                        <p>${service.description}</p>
+                        <div class="service-footer">
+                            <div class="service-price">${service.price}</div>
+                            <a href="#" class="btn-primary btn" style="padding: 8px 16px; font-size: 14px;">Book Now</a>
+                        </div>
+                    </div>
+                `;
+                allServicesGrid.appendChild(serviceCard);
+            });
+        }
+
+        // Populate all services on services page
+        function populateAllServices() {
+            const allServicesGrid = document.getElementById('allServicesGrid');
+            if (!allServicesGrid) return;
+            
+            filterServices('all');
+        }
+
+        // Switch between profile tabs
+        function switchTab(tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+            
+            // Activate the clicked button
+            tabButtons.forEach(button => {
+                if (button.textContent.includes(tabName.charAt(0).toUpperCase() + tabName.slice(1))) {
+                    button.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            populateServices();
+        });
+    </script>
+</body>
+</html>

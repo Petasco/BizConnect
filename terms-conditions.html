@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms and Conditions | BizConnect Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, var(--primary) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Terms Content */
+        .terms-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            margin: 60px 0 80px;
+        }
+
+        @media (max-width: 992px) {
+            .terms-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Terms Navigation */
+        .terms-nav {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .terms-nav h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .terms-nav ul {
+            list-style: none;
+        }
+
+        .terms-nav li {
+            margin-bottom: 15px;
+        }
+
+        .terms-nav a {
+            display: block;
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            color: var(--gray);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .terms-nav a:hover {
+            color: var(--primary);
+            background-color: #f0f9ff;
+        }
+
+        .terms-nav a.active {
+            color: var(--primary);
+            background-color: #f0f9ff;
+            font-weight: 600;
+        }
+
+        .nav-section {
+            margin-bottom: 30px;
+        }
+
+        .nav-section h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Terms Content */
+        .terms-content {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 50px;
+        }
+
+        .terms-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .terms-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+
+        .terms-section h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: var(--dark);
+        }
+
+        .terms-section h4 {
+            font-size: 1.2rem;
+            margin: 25px 0 10px;
+            color: var(--dark);
+        }
+
+        .terms-section p {
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        .terms-section ul, .terms-section ol {
+            margin: 20px 0 20px 30px;
+        }
+
+        .terms-section li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        .highlight-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .warning-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .danger-box {
+            background-color: #fee2e2;
+            border-left: 4px solid var(--danger);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .success-box {
+            background-color: #dcfce7;
+            border-left: 4px solid var(--success);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .definitions-list {
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .definition-item {
+            margin-bottom: 20px;
+        }
+
+        .definition-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .definition-term {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        table th {
+            background-color: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .last-updated {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        /* Acceptance Banner */
+        .acceptance-banner {
+            background-color: #f0f9ff;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .acceptance-banner h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .acceptance-banner p {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        /* Contact Legal */
+        .contact-legal {
+            background-color: #f8fafc;
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-top: 50px;
+        }
+
+        .contact-legal h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-legal p {
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .terms-nav, footer, .acceptance-banner {
+                display: none;
+            }
+            
+            .terms-container {
+                grid-template-columns: 1fr;
+                margin: 0;
+            }
+            
+            .page-header {
+                padding: 30px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .terms-content {
+                box-shadow: none;
+                padding: 20px 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transition: left 0.3s ease;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .page-header {
+                padding: 60px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .terms-content {
+                padding: 30px;
+            }
+            
+            .terms-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .terms-content {
+                padding: 25px;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-handshake"></i> BizConnect Pro
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms-conditions.html" class="active">Terms & Conditions</a></li>
+                </ul>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Terms and Conditions</h1>
+            <p>Please read these terms carefully before using BizConnect Pro platform</p>
+            <p style="font-size: 1rem; margin-top: 15px; opacity: 0.8;">Last Updated: November 1, 2023</p>
+        </div>
+    </section>
+
+    <!-- Terms Content -->
+    <div class="container">
+        <div class="terms-container">
+            <!-- Terms Navigation -->
+            <nav class="terms-nav" id="termsNav">
+                <h3>Table of Contents</h3>
+                
+                <div class="nav-section">
+                    <h4>General Terms</h4>
+                    <ul>
+                        <li><a href="#section1" class="active">1. Agreement to Terms</a></li>
+                        <li><a href="#section2">2. Definitions</a></li>
+                        <li><a href="#section3">3. Account Registration</a></li>
+                        <li><a href="#section4">4. Platform Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>User Responsibilities</h4>
+                    <ul>
+                        <li><a href="#section5">5. User Conduct</a></li>
+                        <li><a href="#section6">6. Pro Responsibilities</a></li>
+                        <li><a href="#section7">7. Startup Responsibilities</a></li>
+                        <li><a href="#section8">8. Content Guidelines</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Payments & Transactions</h4>
+                    <ul>
+                        <li><a href="#section9">9. Payment Terms</a></li>
+                        <li><a href="#section10">10. Escrow System</a></li>
+                        <li><a href="#section11">11. Fees & Commissions</a></li>
+                        <li><a href="#section12">12. Refund Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Legal & Security</h4>
+                    <ul>
+                        <li><a href="#section13">13. Fraud Prevention</a></li>
+                        <li><a href="#section14">14. Dispute Resolution</a></li>
+                        <li><a href="#section15">15. Intellectual Property</a></li>
+                        <li><a href="#section16">16. Privacy & Data</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h4>Legal Provisions</h4>
+                    <ul>
+                        <li><a href="#section17">17. Liability Limitations</a></li>
+                        <li><a href="#section18">18. Termination</a></li>
+                        <li><a href="#section19">19. Governing Law</a></li>
+                        <li><a href="#section20">20. Changes to Terms</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Terms Content -->
+            <div class="terms-content" id="termsContent">
+                <!-- Section 1: Agreement to Terms -->
+                <section class="terms-section" id="section1">
+                    <h2>1. Agreement to Terms</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>IMPORTANT:</strong> By accessing or using the BizConnect Pro platform, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the platform.</p>
+                    </div>
+                    
+                    <p>These Terms and Conditions ("Terms") constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and BizConnect Pro ("we," "us," or "our"), concerning your access to and use of the BizConnect Pro website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the "Platform").</p>
+                    
+                    <p>The Platform provides an online marketplace that connects startups and entrepreneurs ("Startups") with experienced business professionals ("Pros") who offer consulting, guidance, and mentorship services ("Services").</p>
+                    
+                    <h3>1.1 Acceptance of Terms</h3>
+                    <p>By registering for an account, accessing, or using the Platform, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you are entering into these Terms on behalf of a company or other legal entity, you represent that you have the authority to bind such entity to these Terms.</p>
+                    
+                    <h3>1.2 Eligibility Requirements</h3>
+                    <p>To use the Platform, you must:</p>
+                    <ul>
+                        <li>Be at least 18 years of age</li>
+                        <li>Have the legal capacity to enter into binding contracts</li>
+                        <li>Not be prohibited from receiving our services under applicable laws</li>
+                        <li>Provide accurate and complete information during registration</li>
+                        <li>Maintain the security of your account credentials</li>
+                    </ul>
+                    
+                    <h3>1.3 Modifications to Terms</h3>
+                    <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+                </section>
+
+                <!-- Section 2: Definitions -->
+                <section class="terms-section" id="section2">
+                    <h2>2. Definitions</h2>
+                    
+                    <p>For the purposes of these Terms and Conditions, the following definitions apply:</p>
+                    
+                    <div class="definitions-list">
+                        <div class="definition-item">
+                            <div class="definition-term">Platform</div>
+                            <p>The BizConnect Pro website, mobile applications, and related services that connect Startups with Pros.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Startup</div>
+                            <p>Any individual or entity registered on the Platform seeking business consultation, guidance, or mentorship services from Pros.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Professional (Pro)</div>
+                            <p>A verified business expert registered on the Platform to offer consulting services to Startups.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Service</div>
+                            <p>The consulting, guidance, or mentorship work provided by a Pro to a Startup through the Platform.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Service Fee</div>
+                            <p>The amount charged by a Pro for their Services, as displayed on their service listing.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Platform Fee</div>
+                            <p>The commission charged by BizConnect Pro for facilitating the transaction, typically 15% of the Service Fee.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Escrow Account</div>
+                            <p>The secure holding account where Service Fees are deposited by Startups before Services are rendered.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Workroom</div>
+                            <p>The secure communication space on the Platform where Pros and Startups collaborate on projects.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Dispute</div>
+                            <p>A formal disagreement between a Startup and Pro regarding the delivery or quality of Services.</p>
+                        </div>
+                        
+                        <div class="definition-item">
+                            <div class="definition-term">Intellectual Property (IP)</div>
+                            <p>Copyrights, patents, trademarks, trade secrets, and other proprietary rights in any content or deliverables.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Account Registration -->
+                <section class="terms-section" id="section3">
+                    <h2>3. Account Registration</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>ACCOUNT SECURITY:</strong> You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+                    </div>
+                    
+                    <h3>3.1 Registration Process</h3>
+                    <p>To access certain features of the Platform, you must register for an account. During registration, you must provide accurate, current, and complete information. You agree to update your information to keep it accurate, current, and complete.</p>
+                    
+                    <h3>3.2 Account Types</h3>
+                    <p>The Platform offers two primary account types:</p>
+                    <ul>
+                        <li><strong>Startup Account:</strong> For individuals or businesses seeking business guidance</li>
+                        <li><strong>Professional Account:</strong> For verified business experts offering consulting services</li>
+                    </ul>
+                    
+                    <h3>3.3 Professional Verification</h3>
+                    <p>To register as a Pro, you must undergo our verification process which includes:</p>
+                    <ul>
+                        <li>Identity verification (government-issued ID)</li>
+                        <li>Professional credential verification</li>
+                        <li>Background check (where applicable)</li>
+                        <li>Skills assessment (for certain categories)</li>
+                    </ul>
+                    
+                    <p>We reserve the right to reject any application for Pro status at our sole discretion. False or misleading information during verification will result in immediate account termination.</p>
+                    
+                    <h3>3.4 Account Security</h3>
+                    <p>You are solely responsible for:</p>
+                    <ul>
+                        <li>Maintaining the confidentiality of your password</li>
+                        <li>All activities that occur under your account</li>
+                        <li>Immediately notifying us of any unauthorized use of your account</li>
+                        <li>Ensuring that you exit from your account at the end of each session</li>
+                    </ul>
+                    
+                    <div class="danger-box">
+                        <p><strong>WARNING:</strong> We will not be liable for any loss or damage arising from your failure to comply with this security obligation. Sharing account credentials is strictly prohibited and may result in account suspension.</p>
+                    </div>
+                </section>
+
+                <!-- Section 4: Platform Services -->
+                <section class="terms-section" id="section4">
+                    <h2>4. Platform Services</h2>
+                    
+                    <p>BizConnect Pro operates as a marketplace platform that facilitates connections between Startups and Pros. We are not a party to any agreement between Startups and Pros.</p>
+                    
+                    <h3>4.1 Nature of Services</h3>
+                    <p>The Platform enables Pros to offer and Startups to purchase various business services including but not limited to:</p>
+                    <ul>
+                        <li>Business strategy consultation</li>
+                        <li>Financial planning and modeling</li>
+                        <li>Marketing strategy development</li>
+                        <li>Legal structure guidance</li>
+                        <li>Fundraising and investor pitch preparation</li>
+                        <li>Operational efficiency consulting</li>
+                        <li>Industry-specific expertise</li>
+                    </ul>
+                    
+                    <h3>4.2 Platform as Intermediary</h3>
+                    <p>BizConnect Pro acts solely as an intermediary and does not:</p>
+                    <ul>
+                        <li>Employ, recommend, or endorse any Pro</li>
+                        <li>Guarantee the quality, safety, or legality of Services</li>
+                        <li>Warrant that Pros are qualified to perform the Services</li>
+                        <li>Assume responsibility for the actions or omissions of Users</li>
+                        <li>Provide professional advice or services directly</li>
+                    </ul>
+                    
+                    <h3>4.3 Service Listings</h3>
+                    <p>Pros are responsible for creating accurate service listings that include:</p>
+                    <ul>
+                        <li>Clear description of Services offered</li>
+                        <li>Accurate pricing information</li>
+                        <li>Realistic delivery timelines</li>
+                        <li>Required qualifications or prerequisites</li>
+                        <li>Any limitations or exclusions</li>
+                    </ul>
+                    
+                    <p>We reserve the right to remove any service listing that violates our policies or appears fraudulent.</p>
+                    
+                    <h3>4.4 Platform Availability</h3>
+                    <p>We strive to maintain Platform availability but do not guarantee uninterrupted access. We may perform maintenance, updates, or improvements that temporarily limit availability.</p>
+                </section>
+
+                <!-- Section 5: User Conduct -->
+                <section class="terms-section" id="section5">
+                    <h2>5. User Conduct</h2>
+                    
+                    <div class="danger-box">
+                        <p><strong>PROHIBITED ACTIVITIES:</strong> Violation of these conduct rules may result in immediate account suspension or termination without refund.</p>
+                    </div>
+                    
+                    <h3>5.1 General Conduct Rules</h3>
+                    <p>All Users agree not to:</p>
+                    <ul>
+                        <li>Use the Platform for any illegal purpose</li>
+                        <li>Violate any applicable laws or regulations</li>
+                        <li>Infringe upon the intellectual property rights of others</li>
+                        <li>Harass, abuse, or harm another person</li>
+                        <li>Submit false or misleading information</li>
+                        <li>Upload or transmit viruses or malicious code</li>
+                        <li>Collect or track personal information of others</li>
+                        <li>Interfere with or disrupt the Platform's security features</li>
+                        <li>Attempt to bypass any measures to restrict access to the Platform</li>
+                    </ul>
+                    
+                    <h3>5.2 Communication Guidelines</h3>
+                    <p>All communications through the Platform must:</p>
+                    <ul>
+                        <li>Be professional and respectful</li>
+                        <li>Not contain spam, solicitation, or advertising</li>
+                        <li>Not include discriminatory, offensive, or harassing language</li>
+                        <>Privacy and confidentiality must be maintained</li>
+                    </ul>
+                    
+                    <h3>5.3 Prohibited Content</h3>
+                    <p>Users may not post content that:</p>
+                    <ul>
+                        <li>Is defamatory, obscene, pornographic, or offensive</li>
+                        <li>Promotes violence, discrimination, or illegal activities</li>
+                        <li>Contains confidential or proprietary information without authorization</li>
+                        <li>Violates third-party privacy rights</li>
+                        <li>Misleads or deceives other Users</li>
+                    </ul>
+                    
+                    <h3>5.4 Platform Manipulation</h3>
+                    <p>Users are prohibited from:</p>
+                    <ul>
+                        <li>Creating fake accounts or identities</li>
+                        <li>Manipulating reviews or ratings</li>
+                        <li>Coordinating fake transactions</li>
+                        <li>Circumventing Platform fees or policies</li>
+                        <li>Encouraging transactions outside the Platform</li>
+                    </ul>
+                </section>
+
+                <!-- Section 6: Pro Responsibilities -->
+                <section class="terms-section" id="section6">
+                    <h2>6. Professional Responsibilities</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>PROFESSIONAL STANDARDS:</strong> As a Pro, you represent that you possess the necessary qualifications, expertise, and experience to provide the Services you offer.</p>
+                    </div>
+                    
+                    <h3>6.1 Service Delivery Standards</h3>
+                    <p>Pros agree to:</p>
+                    <ul>
+                        <li>Provide Services with reasonable skill, care, and diligence</li>
+                        <li>Deliver Services within agreed timelines</li>
+                        <li>Communicate promptly and professionally with Startups</li>
+                        <li>Maintain confidentiality of Startup information</li>
+                        <li>Adhere to all applicable laws and regulations</li>
+                        <li>Provide accurate and honest representations of capabilities</li>
+                    </ul>
+                    
+                    <h3>6.2 Conflict of Interest</h3>
+                    <p>Pros must disclose any actual or potential conflicts of interest, including:</p>
+                    <ul>
+                        <li>Existing relationships with competitors</li>
+                        <li>Financial interests in recommended solutions</li>
+                        <li>Previous engagements that may affect objectivity</li>
+                    </ul>
+                    
+                    <h3>6.3 Professional Liability</h3>
+                    <p>Pros are solely responsible for:</p>
+                    <ul>
+                        <li>The quality and accuracy of their Services</li>
+                        <li>Any advice or recommendations provided</li>
+                        <li>Compliance with professional standards in their field</li>
+                        <li>Maintaining any required licenses or certifications</li>
+                        <li>Obtaining professional liability insurance if applicable</li>
+                    </ul>
+                    
+                    <h3>6.4 Platform-Specific Requirements</h3>
+                    <p>Pros must:</p>
+                    <ul>
+                        <li>Use the Platform's Workroom for all project communications</li>
+                        <li>Submit deliverables through the Platform</li>
+                        <li>Request revisions or additional work through proper channels</li>
+                        <li>Not solicit or accept payments outside the Platform</li>
+                        <li>Respond to Dispute Resolution requests promptly</li>
+                    </ul>
+                </section>
+
+                <!-- Section 7: Startup Responsibilities -->
+                <section class="terms-section" id="section7">
+                    <h2>7. Startup Responsibilities</h2>
+                    
+                    <h3>7.1 Project Requirements</h3>
+                    <p>Startups agree to:</p>
+                    <ul>
+                        <li>Provide clear, complete, and accurate project requirements</li>
+                        <li>Respond to Pro inquiries in a timely manner</li>
+                        <li>Provide necessary information and access for Service delivery</li>
+                        <li>Make decisions and provide feedback promptly</li>
+                        <li>Designate a primary point of contact for the project</li>
+                    </ul>
+                    
+                    <h3>7.2 Payment Obligations</h3>
+                    <p>Startups must:</p>
+                    <ul>
+                        <li>Fund the Escrow Account before work commences</li>
+                        <li>Approve deliverables or request revisions within specified timelines</li>
+                        <li>Not cancel projects without valid cause after work has begun</li>
+                        <li>Pay for additional work outside original scope as agreed</li>
+                    </ul>
+                    
+                    <h3>7.3 Confidentiality and IP Rights</h3>
+                    <p>Startups should:</p>
+                    <ul>
+                        <li>Not share confidential Pro information with third parties</li>
+                        <li>Respect Pro intellectual property rights</li>
+                        <li>Only use deliverables for their intended purpose</li>
+                        <li>Not reverse-engineer or modify Pro deliverables without permission</li>
+                    </ul>
+                    
+                    <h3>7.4 Feedback and Reviews</h3>
+                    <p>Startups agree to provide:</p>
+                    <ul>
+                        <li>Honest, fair, and constructive feedback</li>
+                        <li>Accurate reviews based on actual experience</li>
+                        <li>Responses to review queries from the Platform</li>
+                        <li>Not to threaten negative reviews for unwarranted concessions</li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Content Guidelines -->
+                <section class="terms-section" id="section8">
+                    <h2>8. Content Guidelines</h2>
+                    
+                    <h3>8.1 User Content Ownership</h3>
+                    <p>Users retain ownership of content they create and submit to the Platform ("User Content"). By submitting User Content, you grant BizConnect Pro a worldwide, non-exclusive, royalty-free license to use, reproduce, and display such content for Platform operations.</p>
+                    
+                    <h3>8.2 Deliverable Ownership</h3>
+                    <p>Unless otherwise agreed in writing:</p>
+                    <ul>
+                        <li>Pros retain ownership of pre-existing intellectual property</li>
+                        <li>Startups own deliverables created specifically for them</li>
+                        <li>Pros may retain the right to display deliverables in their portfolio</li>
+                        <li>Background IP remains with its original owner</li>
+                    </ul>
+                    
+                    <h3>8.3 Platform Content</h3>
+                    <p>All Platform content, excluding User Content, is owned by BizConnect Pro and protected by copyright, trademark, and other laws. You may not use Platform content without our express written permission.</p>
+                    
+                    <h3>8.4 Copyright Infringement</h3>
+                    <p>We respect intellectual property rights and comply with the Digital Millennium Copyright Act (DMCA). To report copyright infringement, please contact our designated agent with the required information.</p>
+                </section>
+
+                <!-- Section 9: Payment Terms -->
+                <section class="terms-section" id="section9">
+                    <h2>9. Payment Terms</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>PAYMENT SECURITY:</strong> All transactions must be processed through the Platform's secure payment system. Off-platform payments are strictly prohibited and may result in account termination.</p>
+                    </div>
+                    
+                    <h3>9.1 Payment Processing</h3>
+                    <p>BizConnect Pro uses secure third-party payment processors to handle all transactions. By using the Platform, you agree to the payment processor's terms and conditions.</p>
+                    
+                    <h3>9.2 Currency and Taxes</h3>
+                    <p>All transactions are processed in US Dollars unless otherwise specified. Users are responsible for all taxes associated with their use of the Platform, including but not limited to income tax, sales tax, and VAT.</p>
+                    
+                    <h3>9.3 Payment Authorization</h3>
+                    <p>By initiating a transaction, you authorize us to:</p>
+                    <ul>
+                        <li>Charge your payment method for the full amount</li>
+                        <li>Hold funds in escrow until service completion</li>
+                        <li>Deduct Platform fees before releasing payments to Pros</li>
+                        <li>Process refunds or chargebacks as necessary</li>
+                    </ul>
+                    
+                    <h3>9.4 Failed Payments</h3>
+                    <p>If a payment fails, we may:</p>
+                    <ul>
+                        <li>Suspend your account until payment is resolved</li>
+                        <li>Charge additional fees for failed transactions</li>
+                        <li>Report the delinquency to credit bureaus</li>
+                        <li>Engage collection agencies for unresolved debts</li>
+                    </ul>
+                    
+                    <h3>9.5 Payment Disputes</h3>
+                    <p>Payment disputes must be filed through the Platform's Dispute Resolution system. Chargebacks without first attempting Platform resolution may result in permanent account suspension.</p>
+                </section>
+
+                <!-- Section 10: Escrow System -->
+                <section class="terms-section" id="section10">
+                    <h2>10. Escrow System</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>ESCROW PROTECTION:</strong> Our escrow system protects both Startups and Pros by holding funds securely until Services are satisfactorily delivered.</p>
+                    </div>
+                    
+                    <h3>10.1 How Escrow Works</h3>
+                    <p>The escrow process operates as follows:</p>
+                    <ol>
+                        <li>Startup deposits payment into the secure escrow account</li>
+                        <li>Pro begins work after confirming receipt of escrow funds</li>
+                        <li>Pro delivers work through the Platform</li>
+                        <li>Startup reviews deliverables and either approves or requests revisions</li>
+                        <li>Upon approval, funds are released to Pro (minus Platform fees)</li>
+                        <li>If no action is taken, funds auto-release after 14 days</li>
+                    </ol>
+                    
+                    <h3>10.2 Escrow Release Conditions</h3>
+                    <p>Funds are released from escrow when:</p>
+                    <ul>
+                        <li>Startup approves deliverables</li>
+                        <li>Revision period expires without dispute</li>
+                        <li>Dispute Resolution rules in favor of Pro</li>
+                        <li>Mutual agreement is reached between parties</li>
+                    </ul>
+                    
+                    <h3>10.3 Escrow Holding Period</h3>
+                    <p>Standard escrow holding periods:</p>
+                    <table>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Standard Holding Period</th>
+                            <th>Maximum Extension</th>
+                        </tr>
+                        <tr>
+                            <td>Consultation Sessions</td>
+                            <td>3 days after service delivery</td>
+                            <td>7 days</td>
+                        </tr>
+                        <tr>
+                            <td>Document Creation</td>
+                            <td>7 days after delivery</td>
+                            <td>14 days</td>
+                        </tr>
+                        <tr>
+                            <td>Ongoing Projects</td>
+                            <td>Milestone-based releases</td>
+                            <td>30 days per milestone</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>10.4 Escrow Fees</h3>
+                    <p>Escrow services are included in the Platform fee. There are no additional charges for standard escrow processing.</p>
+                </section>
+
+                <!-- Section 11: Fees & Commissions -->
+                <section class="terms-section" id="section11">
+                    <h2>11. Fees & Commissions</h2>
+                    
+                    <h3>11.1 Platform Commission</h3>
+                    <p>BizConnect Pro charges a commission on all completed transactions:</p>
+                    <ul>
+                        <li>Standard Commission: 15% of Service Fee</li>
+                        <li>Enterprise Tier: 10% (for Pros with over $50,000 in lifetime earnings)</li>
+                        <li>Non-Profit Discount: 10% (for registered non-profit organizations)</li>
+                    </ul>
+                    
+                    <h3>11.2 Payment Processing Fees</h3>
+                    <p>Additional payment processing fees may apply:</p>
+                    <table>
+                        <tr>
+                            <th>Payment Method</th>
+                            <th>Processing Fee</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Credit/Debit Card</td>
+                            <td>2.9% + $0.30</td>
+                            <td>Standard processing fee</td>
+                        </tr>
+                        <tr>
+                            <td>Bank Transfer</td>
+                            <td>1.5% (min $1)</td>
+                            <td>ACH or wire transfer</td>
+                        </tr>
+                        <tr>
+                            <td>PayPal</td>
+                            <td>3.5% + $0.30</td>
+                            <td>International fees may vary</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>11.3 Withdrawal Fees</h3>
+                    <p>Pros may incur fees when withdrawing earnings:</p>
+                    <ul>
+                        <li>Standard Bank Transfer: $1 per withdrawal</li>
+                        <li>Express Transfer (24 hours): $5 per withdrawal</li>
+                        <li>International Wire: $25 per withdrawal</li>
+                        <li>Minimum Withdrawal: $50</li>
+                    </ul>
+                    
+                    <h3>11.4 Tax Reporting</h3>
+                    <p>We issue annual 1099 forms to US-based Pros who earn over $600 in a calendar year. Pros are responsible for reporting all income to tax authorities.</p>
+                </section>
+
+                <!-- Section 12: Refund Policy -->
+                <section class="terms-section" id="section12">
+                    <h2>12. Refund Policy</h2>
+                    
+                    <div class="highlight-box">
+                        <p><strong>REFUND ELIGIBILITY:</strong> Refunds are only issued under specific circumstances and must be requested through our Dispute Resolution system.</p>
+                    </div>
+                    
+                    <h3>12.1 Valid Refund Reasons</h3>
+                    <p>Refunds may be issued when:</p>
+                    <ul>
+                        <li>Pro fails to deliver Services as described</li>
+                        <li>Deliverables do not meet agreed specifications</li>
+                        <li>Pro cancels project after payment</li>
+                        <li>Mutual agreement to cancel before work begins</li>
+                        <li>Platform determines fraud or misrepresentation</li>
+                    </ul>
+                    
+                    <h3>12.2 Non-Refundable Situations</h3>
+                    <p>Refunds are generally not issued for:</p>
+                    <ul>
+                        <li>Change of mind after work has begun</li>
+                        <li>Dissatisfaction with subjective aspects of work</li>
+                        <li>Failure to provide required information or feedback</li>
+                        <li>Delays caused by Startup unresponsiveness</li>
+                        <li>Platform fees (except in cases of Platform error)</li>
+                    </ul>
+                    
+                    <h3>12.3 Partial Refunds</h3>
+                    <p>Partial refunds may be issued when:</p>
+                    <ul>
+                        <li>Only part of the Service was delivered</li>
+                        <li>Quality issues affect only specific deliverables</li>
+                        <li>Mutual agreement on reduced scope</li>
+                    </ul>
+                    
+                    <h3>12.4 Refund Process</h3>
+                    <p>The refund process involves:</p>
+                    <ol>
+                        <li>Filing a formal dispute through the Platform</li>
+                        <li>Providing evidence supporting refund request</li>
+                        <li>Platform mediation and investigation</li>
+                        <li>Decision rendered within 14 business days</li>
+                        <li>Refund processed to original payment method (7-10 business days)</li>
+                    </ol>
+                </section>
+
+                <!-- Section 13: Fraud Prevention -->
+                <section class="terms-section" id="section13">
+                    <h2>13. Fraud Prevention</h2>
+                    
+                    <div class="danger-box">
+                        <p><strong>ZERO TOLERANCE:</strong> We have a zero-tolerance policy for fraud, scams, and deceptive practices. Violations will result in immediate account termination, legal action, and reporting to authorities.</p>
+                    </div>
+                    
+                    <h3>13.1 Common Fraud Types</h3>
+                    <p>Users are prohibited from engaging in:</p>
+                    <ul>
+                        <li><strong>Identity Fraud:</strong> Using false identities or credentials</li>
+                        <li><strong>Payment Fraud:</strong> Using stolen payment methods</li>
+                        <li><strong>Service Fraud:</strong> Misrepresenting qualifications or capabilities</li>
+                        <li><strong>Review Fraud:</strong> Creating fake reviews or ratings</li>
+                        <li><strong>Chargeback Fraud:</strong> Filing false chargeback claims</li>
+                        <li><strong>Phishing:</strong> Attempting to steal credentials or personal information</li>
+                    </ul>
+                    
+                    <h3>13.2 Anti-Scam Measures</h3>
+                    <p>Our platform includes multiple anti-scam measures:</p>
+                    <ul>
+                        <li>Identity verification for all Pros</li>
+                        <li>Secure escrow payment system</li>
+                        <li>AI-powered fraud detection</li>
+                        <li>Transaction monitoring and analysis</li>
+                        <li>User behavior tracking</li>
+                        <li>Secure communication channels</li>
+                    </ul>
+                    
+                    <h3>13.3 User Protection Guidelines</h3>
+                    <p>To protect yourself from scams:</p>
+                    <ul>
+                        <li>Never share personal financial information</li>
+                        <li>Keep all communications within the Platform</li>
+                        <li>Verify Pro credentials and reviews</li>
+                        <li>Use the escrow system for all payments</li>
+                        <li>Report suspicious activity immediately</li>
+                        <li>Be cautious of offers that seem too good to be true</li>
+                    </ul>
+                    
+                    <h3>13.4 Reporting Fraud</h3>
+                    <p>If you suspect fraud:</p>
+                    <ol>
+                        <li>Immediately report through the Platform's reporting system</li>
+                        <li>Provide detailed information and evidence</li>
+                        <li>Do not confront the suspected user directly</li>
+                        <li>Preserve all communications and evidence</li>
+                        <li>Follow Platform instructions for next steps</li>
+                    </ol>
+                    
+                    <h3>13.5 Legal Consequences</h3>
+                    <p>Fraudulent activities may result in:</p>
+                    <ul>
+                        <li>Immediate account termination</li>
+                        <li>Forfeiture of all funds in the account</li>
+                        <li>Legal action and civil lawsuits</li>
+                        <li>Criminal prosecution</li>
+                        <li>Reporting to law enforcement agencies</li>
+                        <li>Listing on fraud databases</li>
+                    </ul>
+                </section>
+
+                <!-- Section 14: Dispute Resolution -->
+                <section class="terms-section" id="section14">
+                    <h2>14. Dispute Resolution</h2>
+                    
+                    <h3>14.1 Mandatory Platform Mediation</h3>
+                    <p>Before pursuing legal action, Users must attempt to resolve disputes through Platform mediation. The process includes:</p>
+                    <ol>
+                        <li>Formal dispute filing with detailed explanation</li>
+                        <li>Evidence submission by both parties</li>
+                        <li>Platform mediator review and investigation</li>
+                        <li>Mediation session (if necessary)</li>
+                        <li>Binding decision by Platform</li>
+                    </ol>
+                    
+                    <h3>14.2 Arbitration Agreement</h3>
+                    <p>Any disputes not resolved through mediation shall be resolved through binding arbitration administered by the American Arbitration Association (AAA) under its Commercial Arbitration Rules.</p>
+                    
+                    <h3>14.3 Class Action Waiver</h3>
+                    <p>Users waive any right to participate in class actions, class arbitrations, or representative actions. All claims must be brought in individual capacity only.</p>
+                    
+                    <h3>14.4 Governing Law</h3>
+                    <p>These Terms shall be governed by the laws of the State of Delaware, without regard to its conflict of law provisions.</p>
+                </section>
+
+                <!-- Section 15: Intellectual Property -->
+                <section class="terms-section" id="section15">
+                    <h2>15. Intellectual Property</h2>
+                    
+                    <h3>15.1 Platform IP</h3>
+                    <p>All Platform content, features, and functionality are owned by BizConnect Pro and protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
+                    
+                    <h3>15.2 User Content License</h3>
+                    <p>By submitting content to the Platform, you grant us a non-exclusive, worldwide, royalty-free license to use, reproduce, and display such content for Platform operations.</p>
+                    
+                    <h3>15.3 Deliverable IP Rights</h3>
+                    <p>Unless otherwise specified in a separate agreement:</p>
+                    <ul>
+                        <li>Pros retain pre-existing IP used in deliverables</li>
+                        <li>Startups own newly created deliverables</li>
+                        <li>Background IP remains with original owner</li>
+                        <li>Pros may display deliverables in portfolios</li>
+                    </ul>
+                </section>
+
+                <!-- Section 16: Privacy & Data -->
+                <section class="terms-section" id="section16">
+                    <h2>16. Privacy & Data Protection</h2>
+                    
+                    <h3>16.1 Privacy Policy</h3>
+                    <p>Our Privacy Policy governs the collection, use, and disclosure of personal information. By using the Platform, you consent to our Privacy Policy.</p>
+                    
+                    <h3>16.2 Data Security</h3>
+                    <p>We implement industry-standard security measures but cannot guarantee absolute security. Users are responsible for protecting their account credentials.</p>
+                    
+                    <h3>16.3 Data Retention</h3>
+                    <p>We retain personal data as necessary for Platform operations and legal compliance. Users may request data deletion subject to legal requirements.</p>
+                </section>
+
+                <!-- Section 17: Liability Limitations -->
+                <section class="terms-section" id="section17">
+                    <h2>17. Liability Limitations</h2>
+                    
+                    <div class="warning-box">
+                        <p><strong>IMPORTANT DISCLAIMER:</strong> BizConnect Pro's liability is limited as described in this section. Please read carefully.</p>
+                    </div>
+                    
+                    <h3>17.1 No Warranty</h3>
+                    <p>The Platform is provided "as is" and "as available" without warranties of any kind. We disclaim all warranties, express or implied.</p>
+                    
+                    <h3>17.2 Limitation of Liability</h3>
+                    <p>To the maximum extent permitted by law, BizConnect Pro shall not be liable for:</p>
+                    <ul>
+                        <li>Indirect, incidental, or consequential damages</li>
+                        <li>Loss of profits, data, or business opportunities</li>
+                        <li>Damages exceeding the amount paid to us in the last 12 months</li>
+                        <li>Actions or omissions of Users</li>
+                        <li>Service quality or outcomes</li>
+                    </ul>
+                    
+                    <h3>17.3 Indemnification</h3>
+                    <p>Users agree to indemnify and hold harmless BizConnect Pro from any claims arising from their use of the Platform or violation of these Terms.</p>
+                </section>
+
+                <!-- Section 18: Termination -->
+                <section class="terms-section" id="section18">
+                    <h2>18. Termination</h2>
+                    
+                    <h3>18.1 Account Termination by User</h3>
+                    <p>Users may terminate their accounts at any time through account settings. Termination does not affect obligations for ongoing transactions.</p>
+                    
+                    <h3>18.2 Account Suspension by Platform</h3>
+                    <p>We may suspend or terminate accounts for:</p>
+                    <ul>
+                        <li>Violation of these Terms</li>
+                        <li>Suspected fraud or illegal activity</li>
+                        <li>Non-payment of fees</li>
+                        <li>Threats to Platform security or integrity</li>
+                    </ul>
+                    
+                    <h3>18.3 Effects of Termination</h3>
+                    <p>Upon termination:</p>
+                    <ul>
+                        <li>Access to the Platform is immediately revoked</li>
+                        <li>Ongoing transactions must be completed or resolved</li>
+                        <li>Outstanding fees must be paid</li>
+                        <li>User Content may be retained as required by law</li>
+                    </ul>
+                </section>
+
+                <!-- Section 19: Governing Law -->
+                <section class="terms-section" id="section19">
+                    <h2>19. Governing Law</h2>
+                    
+                    <p>These Terms shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of law provisions.</p>
+                    
+                    <h3>19.1 Jurisdiction</h3>
+                    <p>Any legal suit, action, or proceeding arising out of or related to these Terms shall be instituted exclusively in the federal or state courts located in Wilmington, Delaware.</p>
+                    
+                    <h3>19.2 International Users</h3>
+                    <p>The Platform is controlled from the United States. We make no representations that the Platform is appropriate for use in other locations.</p>
+                </section>
+
+                <!-- Section 20: Changes to Terms -->
+                <section class="terms-section" id="section20">
+                    <h2>20. Changes to Terms</h2>
+                    
+                    <h3>20.1 Modification Rights</h3>
+                    <p>We reserve the right to modify these Terms at any time. We will provide notice of material changes at least 30 days before they take effect.</p>
+                    
+                    <h3>20.2 Continued Use</h3>
+                    <p>Continued use of the Platform after changes constitutes acceptance of the modified Terms.</p>
+                    
+                    <h3>20.3 Notification Methods</h3>
+                    <p>We may notify Users of changes via:</p>
+                    <ul>
+                        <li>Email to registered email address</li>
+                        <li>Platform notifications</li>
+                        <li>Updated "Last Updated" date on this page</li>
+                    </ul>
+                </section>
+
+                <!-- Acceptance Banner -->
+                <div class="acceptance-banner">
+                    <h3>Acceptance of Terms</h3>
+                    <p>By using the BizConnect Pro platform, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
+                    <p>If you do not agree with any part of these terms, you must immediately cease using the Platform.</p>
+                </div>
+
+                <!-- Contact Legal -->
+                <div class="contact-legal">
+                    <h3>Legal Contact Information</h3>
+                    <p>For questions about these Terms and Conditions, please contact our legal department:</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong>Legal Department</strong><br>
+                                legal@bizconnectpro.com
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <strong>Legal Phone</strong><br>
+                                (555) 987-6543
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong>Mailing Address</strong><br>
+                                BizConnect Pro Legal Department<br>
+                                123 Business Ave, Suite 100<br>
+                                Wilmington, DE 19801
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Last Updated -->
+                <div class="last-updated">
+                    <p><strong>Last Updated:</strong> November 1, 2023</p>
+                    <p>These Terms and Conditions replace all previous versions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BizConnect Pro</h3>
+                    <p>Connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR Compliance</a></li>
+                        <li><a href="#">Dispute Resolution</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> legal@bizconnectpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 BizConnect Pro. All rights reserved. | <a href="#" style="color: #94a3b8;">Privacy Policy</a> | <a href="#" style="color: #94a3b8;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Smooth scrolling for terms navigation
+        document.querySelectorAll('.terms-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.terms-nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to section
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight current section while scrolling
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.terms-section');
+            const navLinks = document.querySelectorAll('.terms-nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Print functionality
+        function printTerms() {
+            window.print();
+        }
+
+        // Add print button dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtn = document.createElement('button');
+            printBtn.className = 'btn-primary btn';
+            printBtn.style.position = 'fixed';
+            printBtn.style.bottom = '30px';
+            printBtn.style.right = '30px';
+            printBtn.style.zIndex = '1000';
+            printBtn.innerHTML = '<i class="fas fa-print"></i> Print Terms';
+            printBtn.onclick = printTerms;
+            document.body.appendChild(printBtn);
+            
+            // Add print styles dynamically
+            const style = document.createElement('style');
+            style.textContent = `
+                @media print {
+                    .btn-primary {
+                        display: none !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Accept terms functionality (for demo)
+        function acceptTerms() {
+            localStorage.setItem('termsAccepted', 'true');
+            alert('Thank you for accepting our Terms and Conditions. You may now continue using the platform.');
+            
+            // Redirect to home page or previous page
+            const referrer = document.referrer;
+            if (referrer && referrer.includes('bizconnectpro')) {
+                window.location.href = referrer;
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Check if terms have been accepted (for demo)
+        document.addEventListener('DOMContentLoaded', function() {
+            const termsAccepted = localStorage.getItem('termsAccepted');
+            if (!termsAccepted && window.location.pathname.includes('terms.html')) {
+                // Could add a modal or banner for first-time visitors
+            }
+        });
+    </script>
+</body>
+</html>

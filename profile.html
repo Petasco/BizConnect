@@ -1,0 +1,2286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BizConnect Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0d635c;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            padding: 60px 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        /* Profile Layout */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin: 40px 0 80px;
+        }
+
+        @media (max-width: 992px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid white;
+        }
+
+        .avatar-upload-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .avatar-upload-input {
+            display: none;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background-color: #f0f9ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .profile-badge.pro {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+
+        .profile-joined {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Profile Stats */
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .profile-stat {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Sidebar Actions */
+        .sidebar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Verification Status */
+        .verification-status {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .verification-status h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .verification-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .verification-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .verification-icon.verified {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+
+        .verification-icon.pending {
+            background-color: #fef3c7;
+            color: var(--warning);
+        }
+
+        .verification-icon.not-verified {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Profile Main Content */
+        .profile-main {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+        }
+
+        /* Profile Tabs */
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .tab-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        /* Edit Profile Form */
+        .edit-profile-form {
+            max-width: 800px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .section-title h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group .required {
+            color: var(--danger);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-help {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* My Services Tab */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .service-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .service-card-title h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .service-card-category {
+            display: inline-block;
+            background-color: #f0f9ff;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .service-card-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .service-card-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .service-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-card-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Bookings Tab */
+        .bookings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .booking-card {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .booking-info h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .booking-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .booking-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background-color: #dbeafe;
+            color: var(--primary);
+        }
+
+        .status-completed {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+
+        .status-cancelled {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Messages Tab */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            height: 500px;
+        }
+
+        .conversations-list {
+            border-right: 1px solid var(--light-gray);
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .conversation-item:hover,
+        .conversation-item.active {
+            background-color: #f8fafc;
+        }
+
+        .conversation-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .conversation-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .conversation-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .conversation-preview {
+            color: var(--gray);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .message-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .messages-list {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .message-item {
+            margin-bottom: 20px;
+            max-width: 70%;
+        }
+
+        .message-item.sent {
+            margin-left: auto;
+        }
+
+        .message-content {
+            padding: 15px;
+            border-radius: var(--radius);
+            background-color: #f1f5f9;
+        }
+
+        .message-item.sent .message-content {
+            background-color: #dbeafe;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+        }
+
+        /* Reviews Tab */
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .review-card {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            padding: 25px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .reviewer-details h4 {
+            margin-bottom: 5px;
+        }
+
+        .reviewer-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            color: var(--accent);
+        }
+
+        .review-content {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #334155;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transition: left 0.3s ease;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .profile-main {
+                padding: 25px;
+            }
+            
+            .tab-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .booking-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .messages-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .conversations-list {
+                border-right: none;
+                border-bottom: 1px solid var(--light-gray);
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-sidebar {
+                padding: 20px;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                padding: 12px 20px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-handshake"></i> BizCon Pro
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="profile.html" class="active">My Profile</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <a href="become-a-pro.html" class="btn-outline btn">Become a Pro</a>
+                    <a href="authentication.html" class="btn-primary btn">Logout</a>
+                </div>
+                
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Profile</h1>
+            <p>Manage your account, services, and connections</p>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <div class="container">
+        <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="avatar-upload-btn" onclick="document.getElementById('avatarInput').click()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" id="avatarInput" class="avatar-upload-input" accept="image/*">
+                    </div>
+                    
+                    <div class="profile-name" id="profileName">Alex Johnson</div>
+                    <div class="profile-title" id="profileTitle">Startup Founder</div>
+                    <div class="profile-badge" id="profileBadge">Member</div>
+                    <div class="profile-joined">Member since: <span id="memberSince">March 2022</span></div>
+                </div>
+
+                <!-- Profile Stats -->
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="stat-value" id="servicesUsed">12</div>
+                        <div class="stat-label">Services Used</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="connections">5</div>
+                        <div class="stat-label">Connections</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="reviewsGiven">8</div>
+                        <div class="stat-label">Reviews Given</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="successRate">92%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Actions -->
+                <div class="sidebar-actions">
+                    <button class="btn-primary btn" onclick="switchTab('edit-profile')">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn-outline btn" onclick="switchTab('settings')">
+                        <i class="fas fa-cog"></i> Account Settings
+                    </button>
+                    <a href="become-a-pro.html" class="btn-success btn" style="text-align: center;">
+                        <i class="fas fa-user-tie"></i> Become a Pro
+                    </a>
+                    <a href="dashboard.html" class="btn-outline btn" id="proDashboardBtn" style="display: none; text-align: center;">
+                        <i class="fas fa-tachometer-alt"></i> Pro Dashboard
+                    </a>
+                </div>
+
+                <!-- Verification Status -->
+                <div class="verification-status">
+                    <h4>Verification Status</h4>
+                    <div class="verification-item">
+                        <div class="verification-icon verified">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span>Email Verified</span>
+                    </div>
+                    <div class="verification-item">
+                        <div class="verification-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <span>Phone Verification Pending</span>
+                    </div>
+                    <div class="verification-item">
+                        <div class="verification-icon not-verified">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <span>Identity Not Verified</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Main Content -->
+            <div class="profile-main">
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+                    <button class="tab-btn" onclick="switchTab('edit-profile')">Edit Profile</button>
+                    <button class="tab-btn" onclick="switchTab('my-services')">My Services</button>
+                    <button class="tab-btn" onclick="switchTab('bookings')">Bookings</button>
+                    <button class="tab-btn" onclick="switchTab('messages')">Messages</button>
+                    <button class="tab-btn" onclick="switchTab('reviews')">Reviews</button>
+                    <button class="tab-btn" onclick="switchTab('settings')">Settings</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overviewTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h2>Profile Overview</h2>
+                        <button class="btn-outline btn" onclick="switchTab('edit-profile')">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+
+                    <div class="overview-content">
+                        <div class="form-section">
+                            <h3 style="margin-bottom: 20px; color: var(--dark);">Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <div class="info-value" id="overviewFullName">Alex Johnson</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date of Birth</label>
+                                    <div class="info-value" id="overviewDob">January 15, 1990</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <div class="info-value" id="overviewEmail">alex.johnson@example.com</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <div class="info-value" id="overviewPhone">+1 (555) 123-4567</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 style="margin-bottom: 20px; color: var(--dark);">Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <div class="info-value" id="overviewAddress">123 Business Ave, Suite 100<br>San Francisco, CA 94107</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>WhatsApp Number</label>
+                                    <div class="info-value" id="overviewWhatsapp">+1 (555) 123-4567</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Alternative Contact</label>
+                                    <div class="info-value" id="overviewAltContact">alex@startupventure.com</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 style="margin-bottom: 20px; color: var(--dark);">Professional Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Account Type</label>
+                                    <div class="info-value" id="overviewAccountType">Startup Founder</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Business/Company</label>
+                                    <div class="info-value" id="overviewCompany">TechFlow Solutions</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Industry</label>
+                                    <div class="info-value" id="overviewIndustry">Technology</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Experience Level</label>
+                                    <div class="info-value" id="overviewExperience">3-5 years</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Profile Tab -->
+                <div id="editProfileTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Edit Profile</h2>
+                        <button class="btn-outline btn" onclick="switchTab('overview')">
+                            <i class="fas fa-eye"></i> View Profile
+                        </button>
+                    </div>
+
+                    <form id="editProfileForm" class="edit-profile-form">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h3>Personal Information</h3>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editFirstName">First Name <span class="required">*</span></label>
+                                    <input type="text" id="editFirstName" name="firstName" value="Alex" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editLastName">Last Name <span class="required">*</span></label>
+                                    <input type="text" id="editLastName" name="lastName" value="Johnson" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editDob">Date of Birth</label>
+                                    <input type="date" id="editDob" name="dob" value="1990-01-15">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editGender">Gender</label>
+                                    <select id="editGender" name="gender">
+                                        <option value="">Select</option>
+                                        <option value="male" selected>Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                        <option value="prefer-not-to-say">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-address-card"></i>
+                                </div>
+                                <h3>Contact Information</h3>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editEmail">Email Address <span class="required">*</span></label>
+                                <input type="email" id="editEmail" name="email" value="alex.johnson@example.com" required>
+                                <div class="form-help">Primary contact email</div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editPhone">Phone Number <span class="required">*</span></label>
+                                    <input type="tel" id="editPhone" name="phone" value="+15551234567" required>
+                                    <div class="form-help">Include country code</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editWhatsapp">WhatsApp Number</label>
+                                    <input type="tel" id="editWhatsapp" name="whatsapp" value="+15551234567">
+                                    <div class="form-help">Optional - for WhatsApp communications</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editAddress">Address</label>
+                                <textarea id="editAddress" name="address" rows="3">123 Business Ave, Suite 100
+                                    San Francisco, CA 94107</textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCity">City</label>
+                                    <input type="text" id="editCity" name="city" value="San Francisco">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editState">State/Province</label>
+                                    <input type="text" id="editState" name="state" value="California">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editZipCode">ZIP/Postal Code</label>
+                                    <input type="text" id="editZipCode" name="zipCode" value="94107">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editCountry">Country</label>
+                                <select id="editCountry" name="country">
+                                    <option value="US" selected>United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Professional Information -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h3>Professional Information</h3>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editTitle">Professional Title</label>
+                                <input type="text" id="editTitle" name="title" value="Startup Founder">
+                                <div class="form-help">e.g., Startup Founder, Business Consultant, etc.</div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCompany">Company/Organization</label>
+                                    <input type="text" id="editCompany" name="company" value="TechFlow Solutions">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editIndustry">Industry</label>
+                                    <select id="editIndustry" name="industry">
+                                        <option value="">Select Industry</option>
+                                        <option value="technology" selected>Technology</option>
+                                        <option value="finance">Finance</option>
+                                        <option value="healthcare">Healthcare</option>
+                                        <option value="retail">Retail</option>
+                                        <option value="manufacturing">Manufacturing</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editExperience">Years of Experience</label>
+                                    <select id="editExperience" name="experience">
+                                        <option value="">Select</option>
+                                        <option value="1-3">1-3 years</option>
+                                        <option value="3-5" selected>3-5 years</option>
+                                        <option value="5-10">5-10 years</option>
+                                        <option value="10+">10+ years</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editWebsite">Website</label>
+                                    <input type="url" id="editWebsite" name="website" placeholder="https://example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editBio">Professional Bio</label>
+                                <textarea id="editBio" name="bio" rows="4" placeholder="Tell us about your professional background, skills, and expertise...">Experienced startup founder with a passion for technology and innovation. Successfully launched 3 tech startups in the past 5 years, with expertise in product development, market strategy, and fundraising.</textarea>
+                                <div class="form-help">Brief description of your professional background (visible to other users)</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editSkills">Skills & Expertise</label>
+                                <textarea id="editSkills" name="skills" rows="3" placeholder="Business Strategy, Product Development, Fundraising, Team Building...">Business Strategy, Product Development, Fundraising, Team Building, Market Analysis</textarea>
+                                <div class="form-help">Separate skills with commas</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Links -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <div class="section-icon">
+                                    <i class="fas fa-share-alt"></i>
+                                </div>
+                                <h3>Social Links</h3>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editLinkedin">LinkedIn Profile</label>
+                                    <input type="url" id="editLinkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editTwitter">Twitter Profile</label>
+                                    <input type="url" id="editTwitter" name="twitter" placeholder="https://twitter.com/username">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editFacebook">Facebook Profile</label>
+                                    <input type="url" id="editFacebook" name="facebook" placeholder="https://facebook.com/username">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="editInstagram">Instagram Profile</label>
+                                    <input type="url" id="editInstagram" name="instagram" placeholder="https://instagram.com/username">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn-outline btn" onclick="switchTab('overview')">Cancel</button>
+                            <button type="submit" class="btn-primary btn">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- My Services Tab -->
+                <div id="myServicesTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>My Services</h2>
+                        <a href="add-service.html" class="btn-primary btn">
+                            <i class="fas fa-plus"></i> Add New Service
+                        </a>
+                    </div>
+                    
+                    <p style="margin-bottom: 30px; color: var(--gray);">You're currently viewing services as a startup. <a href="become-a-pro.html" style="color: var(--primary); font-weight: 600;">Switch to Professional Mode</a> to offer your own services.</p>
+                    
+                    <h3 style="margin-bottom: 20px; color: var(--dark);">Recent Services Purchased</h3>
+                    
+                    <div class="services-grid">
+                        <!-- Service 1 -->
+                        <div class="service-card">
+                            <div class="service-card-header">
+                                <div class="service-card-title">
+                                    <h4>Startup Strategy Consultation</h4>
+                                    <span class="service-card-category">Strategy</span>
+                                </div>
+                                <div class="service-card-price">$299</div>
+                            </div>
+                            <p class="service-card-description">90-minute intensive strategy session to evaluate your startup idea and create an actionable roadmap.</p>
+                            <div class="service-card-footer">
+                                <div class="service-card-stats">
+                                    <span><i class="fas fa-calendar-alt"></i> Oct 28, 2023</span>
+                                    <span><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <button class="btn-outline btn" style="padding: 8px 16px;">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Service 2 -->
+                        <div class="service-card">
+                            <div class="service-card-header">
+                                <div class="service-card-title">
+                                    <h4>Business Plan Development</h4>
+                                    <span class="service-card-category">Business Planning</span>
+                                </div>
+                                <div class="service-card-price">$899</div>
+                            </div>
+                            <p class="service-card-description">Comprehensive business plan creation including market analysis, financial projections, and executive summary.</p>
+                            <div class="service-card-footer">
+                                <div class="service-card-stats">
+                                    <span><i class="fas fa-calendar-alt"></i> Sep 15, 2023</span>
+                                    <span><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <button class="btn-outline btn" style="padding: 8px 16px;">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Service 3 -->
+                        <div class="service-card">
+                            <div class="service-card-header">
+                                <div class="service-card-title">
+                                    <h4>Market Research Package</h4>
+                                    <span class="service-card-category">Marketing</span>
+                                </div>
+                                <div class="service-card-price">$499</div>
+                            </div>
+                            <p class="service-card-description">In-depth market analysis including competitor research, target audience identification, and market trends.</p>
+                            <div class="service-card-footer">
+                                <div class="service-card-stats">
+                                    <span><i class="fas fa-calendar-alt"></i> Aug 22, 2023</span>
+                                    <span><i class="fas fa-star"></i> 4.5</span>
+                                </div>
+                                <button class="btn-outline btn" style="padding: 8px 16px;">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookingsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>My Bookings</h2>
+                        <button class="btn-outline btn">
+                            <i class="fas fa-history"></i> Booking History
+                        </button>
+                    </div>
+                    
+                    <div class="bookings-list">
+                        <!-- Booking 1 -->
+                        <div class="booking-card">
+                            <div class="booking-info">
+                                <h4>Startup Strategy Consultation</h4>
+                                <div class="booking-meta">
+                                    <span><i class="fas fa-user-tie"></i> Michael Chen Consulting</span>
+                                    <span><i class="fas fa-calendar-alt"></i> Oct 30, 2023 • 2:00 PM</span>
+                                    <span><i class="fas fa-clock"></i> 90 minutes</span>
+                                </div>
+                            </div>
+                            <div class="booking-status status-upcoming">Upcoming</div>
+                        </div>
+                        
+                        <!-- Booking 2 -->
+                        <div class="booking-card">
+                            <div class="booking-info">
+                                <h4>Financial Modeling Session</h4>
+                                <div class="booking-meta">
+                                    <span><i class="fas fa-user-tie"></i> Finance Masters LLC</span>
+                                    <span><i class="fas fa-calendar-alt"></i> Oct 25, 2023 • 10:00 AM</span>
+                                    <span><i class="fas fa-clock"></i> 2 hours</span>
+                                </div>
+                            </div>
+                            <div class="booking-status status-completed">Completed</div>
+                        </div>
+                        
+                        <!-- Booking 3 -->
+                        <div class="booking-card">
+                            <div class="booking-info">
+                                <h4>Investor Pitch Review</h4>
+                                <div class="booking-meta">
+                                    <span><i class="fas fa-user-tie"></i> Pitch Perfect Advisors</span>
+                                    <span><i class="fas fa-calendar-alt"></i> Oct 18, 2023 • 3:30 PM</span>
+                                    <span><i class="fas fa-clock"></i> 60 minutes</span>
+                                </div>
+                            </div>
+                            <div class="booking-status status-completed">Completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Tab -->
+                <div id="messagesTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Messages</h2>
+                        <button class="btn-primary btn">
+                            <i class="fas fa-plus"></i> New Message
+                        </button>
+                    </div>
+                    
+                    <div class="messages-container">
+                        <div class="conversations-list">
+                            <!-- Conversation 1 -->
+                            <div class="conversation-item active">
+                                <div class="conversation-header">
+                                    <div class="conversation-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="conversation-info">
+                                        <h4>Michael Chen</h4>
+                                        <p class="conversation-preview">Looking forward to our strategy session tomorrow!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Conversation 2 -->
+                            <div class="conversation-item">
+                                <div class="conversation-header">
+                                    <div class="conversation-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="conversation-info">
+                                        <h4>Finance Masters</h4>
+                                        <p class="conversation-preview">Your financial projections are ready for review</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Conversation 3 -->
+                            <div class="conversation-item">
+                                <div class="conversation-header">
+                                    <div class="conversation-avatar">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <div class="conversation-info">
+                                        <h4>Sarah Johnson</h4>
+                                        <p class="conversation-preview">Thanks for the great consultation!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-area">
+                            <div class="message-header">
+                                <h3>Michael Chen</h3>
+                                <p style="color: var(--gray); font-size: 0.9rem;">Business Strategy Consultant</p>
+                            </div>
+                            
+                            <div class="messages-list">
+                                <!-- Message 1 -->
+                                <div class="message-item">
+                                    <div class="message-content">
+                                        <p>Hi Alex! Looking forward to our strategy session tomorrow. Please have your business plan ready for discussion.</p>
+                                    </div>
+                                    <div class="message-time">Yesterday, 2:30 PM</div>
+                                </div>
+                                
+                                <!-- Message 2 -->
+                                <div class="message-item sent">
+                                    <div class="message-content">
+                                        <p>Thanks Michael! I've prepared the documents and I'm excited to discuss our growth strategy.</p>
+                                    </div>
+                                    <div class="message-time">Yesterday, 3:15 PM</div>
+                                </div>
+                                
+                                <!-- Message 3 -->
+                                <div class="message-item">
+                                    <div class="message-content">
+                                        <p>Perfect! I've reviewed your initial materials and have some interesting insights to share. See you tomorrow at 2 PM!</p>
+                                    </div>
+                                    <div class="message-time">Today, 10:00 AM</div>
+                                </div>
+                            </div>
+                            
+                            <div class="message-input">
+                                <input type="text" placeholder="Type your message...">
+                                <button class="btn-primary btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="reviewsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Reviews</h2>
+                        <button class="btn-outline btn">
+                            <i class="fas fa-star"></i> My Reviews
+                        </button>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>Michael Chen</h4>
+                                        <p>Business Strategy Consultant</p>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                <p>Alex was a great client to work with. He came prepared with clear objectives and was very engaged throughout our strategy session. His startup shows great potential and I'm excited to see his progress.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>Finance Masters LLC</h4>
+                                        <p>Financial Consulting Firm</p>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                <p>Excellent collaboration with Alex on his financial projections. He provided all necessary data promptly and was very responsive to our questions. We look forward to working with him again in the future.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Account Settings</h2>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 style="margin-bottom: 20px; color: var(--dark);">Security Settings</h3>
+                        
+                        <div class="form-group">
+                            <label>Change Password</label>
+                            <button class="btn-outline btn" onclick="showChangePassword()" style="margin-top: 10px;">
+                                <i class="fas fa-lock"></i> Change Password
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Two-Factor Authentication</label>
+                            <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                                <span>Status: <strong style="color: var(--success);">Enabled</strong></span>
+                                <button class="btn-outline btn" style="padding: 8px 16px;">
+                                    Manage 2FA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 style="margin-bottom: 20px; color: var(--dark);">Notification Preferences</h3>
+                        
+                        <div class="checkbox-group" style="margin-bottom: 15px;">
+                            <input type="checkbox" id="notifEmail" checked>
+                            <label for="notifEmail">Email notifications</label>
+                        </div>
+                        
+                        <div class="checkbox-group" style="margin-bottom: 15px;">
+                            <input type="checkbox" id="notifSms" checked>
+                            <label for="notifSms">SMS notifications</label>
+                        </div>
+                        
+                        <div class="checkbox-group" style="margin-bottom: 15px;">
+                            <input type="checkbox" id="notifPush" checked>
+                            <label for="notifPush">Push notifications</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="notifMarketing">
+                            <label for="notifMarketing">Marketing communications</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 style="margin-bottom: 20px; color: var(--dark);">Privacy Settings</h3>
+                        
+                        <div class="form-group">
+                            <label>Profile Visibility</label>
+                            <select style="margin-top: 10px;">
+                                <option value="public">Public (Everyone)</option>
+                                <option value="members">Members Only</option>
+                                <option value="private">Private (Only Me)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="checkbox-group" style="margin-top: 20px;">
+                            <input type="checkbox" id="showOnline" checked>
+                            <label for="showOnline">Show online status</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline btn">Cancel</button>
+                        <button type="button" class="btn-primary btn">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>BizConnect Pro</h3>
+                    <p>Connecting startups with experienced business professionals for consultation, guidance, and mentorship services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="become-a-pro.html">Become a Pro</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Professionals</h3>
+                    <ul>
+                        <li><a href="dashboard.html">Pro Dashboard</a></li>
+                        <li><a href="add-service.html">Add Service</a></li>
+                        <li><a href="#">Earnings</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Pro Community</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@bizconnectpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BizConnect Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background-color: white; padding: 40px; border-radius: var(--radius); max-width: 500px; width: 90%;">
+            <h2 style="margin-bottom: 20px;">Change Password</h2>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required oninput="checkPasswordStrength(this.value)">
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="changePasswordStrengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="changePasswordStrengthText">Password strength: weak</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 25px;">
+                    <button type="button" class="btn-outline btn" onclick="hideChangePassword()">Cancel</button>
+                    <button type="submit" class="btn-primary btn">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Tab switching function
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.textContent.includes(tabName.replace('-', ' '))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Scroll to top of tab content
+            document.getElementById(tabName + 'Tab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Profile data management
+        let profileData = {
+            firstName: 'Alex',
+            lastName: 'Johnson',
+            dob: '1990-01-15',
+            gender: 'male',
+            email: 'alex.johnson@example.com',
+            phone: '+15551234567',
+            whatsapp: '+15551234567',
+            address: '123 Business Ave, Suite 100\nSan Francisco, CA 94107',
+            city: 'San Francisco',
+            state: 'California',
+            zipCode: '94107',
+            country: 'US',
+            title: 'Startup Founder',
+            company: 'TechFlow Solutions',
+            industry: 'technology',
+            experience: '3-5',
+            website: '',
+            bio: 'Experienced startup founder with a passion for technology and innovation. Successfully launched 3 tech startups in the past 5 years, with expertise in product development, market strategy, and fundraising.',
+            skills: 'Business Strategy, Product Development, Fundraising, Team Building, Market Analysis',
+            linkedin: '',
+            twitter: '',
+            facebook: '',
+            instagram: '',
+            isPro: false,
+            memberSince: 'March 2022'
+        };
+
+        // Load profile data
+        function loadProfileData() {
+            // Load from localStorage if available
+            const savedData = localStorage.getItem('profileData');
+            if (savedData) {
+                profileData = JSON.parse(savedData);
+            }
+            
+            // Update form fields
+            Object.keys(profileData).forEach(key => {
+                const element = document.getElementById('edit' + key.charAt(0).toUpperCase() + key.slice(1));
+                if (element) {
+                    element.value = profileData[key];
+                }
+            });
+            
+            // Update overview display
+            updateOverviewDisplay();
+            
+            // Show/hide Pro Dashboard button
+            const proDashboardBtn = document.getElementById('proDashboardBtn');
+            if (profileData.isPro) {
+                proDashboardBtn.style.display = 'block';
+                document.getElementById('profileBadge').textContent = 'Verified Pro';
+                document.getElementById('profileBadge').classList.add('pro');
+            } else {
+                proDashboardBtn.style.display = 'none';
+                document.getElementById('profileBadge').textContent = 'Member';
+                document.getElementById('profileBadge').classList.remove('pro');
+            }
+        }
+
+        // Update overview display
+        function updateOverviewDisplay() {
+            document.getElementById('profileName').textContent = `${profileData.firstName} ${profileData.lastName}`;
+            document.getElementById('profileTitle').textContent = profileData.title;
+            document.getElementById('memberSince').textContent = profileData.memberSince;
+            
+            // Format date of birth
+            if (profileData.dob) {
+                const dob = new Date(profileData.dob);
+                document.getElementById('overviewDob').textContent = dob.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+            
+            document.getElementById('overviewFullName').textContent = `${profileData.firstName} ${profileData.lastName}`;
+            document.getElementById('overviewEmail').textContent = profileData.email;
+            document.getElementById('overviewPhone').textContent = profileData.phone;
+            document.getElementById('overviewAddress').innerHTML = profileData.address.replace(/\n/g, '<br>');
+            document.getElementById('overviewWhatsapp').textContent = profileData.whatsapp || 'Not set';
+            document.getElementById('overviewAltContact').textContent = profileData.email;
+            document.getElementById('overviewAccountType').textContent = profileData.isPro ? 'Business Professional' : 'Startup Founder';
+            document.getElementById('overviewCompany').textContent = profileData.company;
+            
+            // Format industry
+            const industries = {
+                'technology': 'Technology',
+                'finance': 'Finance',
+                'healthcare': 'Healthcare',
+                'retail': 'Retail',
+                'manufacturing': 'Manufacturing',
+                'other': 'Other'
+            };
+            document.getElementById('overviewIndustry').textContent = industries[profileData.industry] || 'Not specified';
+            
+            // Format experience
+            const experienceLevels = {
+                '1-3': '1-3 years',
+                '3-5': '3-5 years',
+                '5-10': '5-10 years',
+                '10+': '10+ years'
+            };
+            document.getElementById('overviewExperience').textContent = experienceLevels[profileData.experience] || 'Not specified';
+        }
+
+        // Handle profile form submission
+        document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const updatedData = {};
+            
+            formData.forEach((value, key) => {
+                updatedData[key] = value;
+            });
+            
+            // Update profile data
+            Object.assign(profileData, updatedData);
+            
+            // Save to localStorage
+            localStorage.setItem('profileData', JSON.stringify(profileData));
+            
+            // Update display
+            updateOverviewDisplay();
+            
+            // Show success message
+            alert('Profile updated successfully!');
+            
+            // Switch to overview tab
+            switchTab('overview');
+        });
+
+        // Avatar upload functionality
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file.');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Image size must be less than 5MB.');
+                return;
+            }
+            
+            // Show loading
+            showLoading();
+            
+            // Simulate upload process
+            setTimeout(() => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Update avatar preview
+                    const avatar = document.getElementById('profileAvatar');
+                    avatar.innerHTML = `<img src="${event.target.result}" alt="Profile Picture">`;
+                    
+                    // Save to localStorage (in a real app, this would be uploaded to a server)
+                    profileData.avatar = event.target.result;
+                    localStorage.setItem('profileData', JSON.stringify(profileData));
+                    
+                    hideLoading();
+                    alert('Profile picture updated successfully!');
+                };
+                reader.readAsDataURL(file);
+            }, 1500);
+        });
+
+        // Password strength checker
+        function checkPasswordStrength(password, strengthBarId = 'changePasswordStrengthBar', strengthTextId = 'changePasswordStrengthText') {
+            let strength = 0;
+            const strengthBar = document.getElementById(strengthBarId);
+            const strengthText = document.getElementById(strengthTextId);
+            
+            if (!password) {
+                strengthBar.style.width = '0%';
+                strengthBar.style.backgroundColor = '#e2e8f0';
+                strengthText.textContent = 'Password strength: weak';
+                return;
+            }
+            
+            // Length check
+            if (password.length >= 8) strength += 25;
+            
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength += 25;
+            
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength += 25;
+            
+            // Number/Special char check
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            // Update strength bar
+            strengthBar.style.width = strength + '%';
+            
+            // Update color and text based on strength
+            if (strength < 50) {
+                strengthBar.style.backgroundColor = '#ef4444';
+                strengthText.textContent = 'Password strength: weak';
+            } else if (strength < 75) {
+                strengthBar.style.backgroundColor = '#f59e0b';
+                strengthText.textContent = 'Password strength: fair';
+            } else {
+                strengthBar.style.backgroundColor = '#10b981';
+                strengthText.textContent = 'Password strength: strong';
+            }
+        }
+
+        // Change password modal functions
+        function showChangePassword() {
+            document.getElementById('changePasswordModal').style.display = 'flex';
+        }
+
+        function hideChangePassword() {
+            document.getElementById('changePasswordModal').style.display = 'none';
+            document.getElementById('changePasswordForm').reset();
+        }
+
+        // Change password form submission
+        document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmNewPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            
+            if (newPassword !== confirmNewPassword) {
+                alert('New passwords do not match.');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                alert('New password must be at least 8 characters long.');
+                return;
+            }
+            
+            // In a real app, this would call an API to change the password
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                hideChangePassword();
+                alert('Password changed successfully!');
+            }, 1500);
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('changePasswordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideChangePassword();
+            }
+        });
+
+        // Loading functions
+        function showLoading() {
+            const overlay = document.createElement('div');
+            overlay.id = 'loadingOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(255, 255, 255, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+            
+            overlay.innerHTML = `
+                <div style="text-align: center;">
+                    <div class="spinner" style="border: 4px solid var(--light-gray); border-top: 4px solid var(--primary); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;"></div>
+                    <p style="margin-top: 20px; color: var(--dark); font-weight: 600;">Processing...</p>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        // Initialize profile page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfileData();
+            
+            // Check if user is logged in (in a real app, this would check session/token)
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+            if (isLoggedIn) {
+                // Redirect to login if not logged in
+                //window.location.href = 'authentication.html';  // correct code
+
+                window.location.href = 'profile.html';
+            }
+            // this is the correct code
+            /*
+             if (!isLoggedIn) {
+                // Redirect to login if not logged in
+                window.location.href = 'authentication.html';  // correct code
+
+            
+            }
+
+            */
+            // Set up auto-save for form fields
+            const form = document.getElementById('editProfileForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    // Auto-save to localStorage after a delay
+                    clearTimeout(window.autoSaveTimeout);
+                    window.autoSaveTimeout = setTimeout(() => {
+                        const formData = new FormData(form);
+                        const updatedData = {};
+                        
+                        formData.forEach((value, key) => {
+                            updatedData[key] = value;
+                        });
+                        
+                        Object.assign(profileData, updatedData);
+                        localStorage.setItem('profileData', JSON.stringify(profileData));
+                        
+                        console.log('Auto-saved profile data');
+                    }, 2000);
+                });
+            });
+        });
+
+        // Logout functionality
+        document.querySelector('a[href="authentication.html"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear login session
+                localStorage.removeItem('isLoggedIn');
+                
+                // Redirect to auth page
+                window.location.href = 'authentication.html';
+            }
+        });
+    </script>
+</body>
+</html>
